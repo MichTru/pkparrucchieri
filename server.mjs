@@ -33,7 +33,7 @@ const services = new Set(['taglio-uomo','taglio-donna','acconciatura','colore','
 const times = new Set(['Mattina','Primo pomeriggio','Tardo pomeriggio']);
 const states = new Set(['nuova','confermata','chiusa']);
 const files = new Set(['index.html','uomo.html','donna.html','contatti.html','salone.html','lavori.html','appuntamento.html','stile.css','motion.js','richiesta.js','gestione.html','gestione.js','politica-dati.html']);
-const mime = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.gif':'image/gif' };
+const mime = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.gif':'image/gif','.woff':'font/woff' };
 
 function json(res, code, payload) {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -110,7 +110,7 @@ const server = createServer(async (req,res)=>{
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res,405,{errore:'Metodo non disponibile.'});
     const file = path === '/' ? 'index.html' : path.slice(1);
-    if (!files.has(file) && !/^media\/(?:[a-z0-9-]+\.webp|logo\.jpg|salone-loop\.gif)$/.test(file)) return json(res,404,{errore:'Pagina non trovata.'});
+    if (!files.has(file) && !/^media\/(?:[a-z0-9-]+\.webp|logo\.jpg|salone-loop\.gif|bodoni-(?:Regular|Regular_Italic)\.woff)$/.test(file)) return json(res,404,{errore:'Pagina non trovata.'});
     const bytes = await readFile(join(root,file));
     res.writeHead(200,{'Content-Type':mime[extname(file)],'Content-Length':bytes.length,'Cache-Control':file.startsWith('media/')?'public, max-age=86400':'no-cache'});
     res.end(req.method==='HEAD'?undefined:bytes);

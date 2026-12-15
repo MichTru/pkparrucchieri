@@ -5,6 +5,7 @@ from html import escape
 work = Path(__file__).parent
 dist = work/'dist'
 css = (dist/'stile.css').read_text()
+css = re.sub(r'url\((media/[^)]+\.woff)\)', lambda match: 'url(data:font/woff;base64,'+base64.b64encode((dist/match[1]).read_bytes()).decode()+')', css)
 js = (dist/'richiesta.js').read_text()
 motion = (dist/'motion.js').read_text().removesuffix('activateMotion();\n')
 def embed_page(path, inline_js=True):

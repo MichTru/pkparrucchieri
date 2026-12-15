@@ -10,6 +10,8 @@ Il frontend pubblico è in `dist/`. Per provare l’intera applicazione serve No
 
 ## Foto e stile
 
+Il ritratto di apertura è un’immagine di campagna generata, dichiarata illustrativa. Le fotografie dei lavori e degli interni sono di PK. Bodoni Moda è distribuito con SIL OFL in `dist/media/Bodoni-OFL.txt`.
+
 Logo fornito dal cliente. Foto dei lavori e tre inquadrature degli interni dalla homepage pubblica di PK, individuata tramite ricerca web. Il GIF è composto dai tre interni reali. Con movimento ridotto il sito mostra una foto statica. La provenienza delle immagini di Google Maps non era verificabile; perciò la versione usa le foto pubblicate da PK.
 - https://www.pkparrucchieri.com/
 - https://www.pkparrucchieri.com/taglio-donna

@@ -35,6 +35,18 @@ function activateMotion(root = document) {
       heading.focus({preventScroll:true});
     });
   }
+  const primary = root.querySelector('.campaign-actions .button');
+  const sticky = root.querySelector('.mobile-book');
+  if (primary && sticky && 'IntersectionObserver' in window) {
+    const stickyObserver = new IntersectionObserver(() => {
+      if (!primary.isConnected) {
+        stickyObserver.disconnect();
+        return;
+      }
+      sticky.classList.toggle('is-visible', primary.getBoundingClientRect().bottom < 0);
+    });
+    stickyObserver.observe(primary);
+  }
   const rail = root.querySelector('.portfolio-window');
   if (!rail) return;
   const buttons = [...root.querySelectorAll('[data-photo]')];
