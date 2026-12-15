@@ -301,3 +301,24 @@ body:has(.campaign) main.wrap{max-width:none;width:100%}
  .opening-photo{min-height:230px;aspect-ratio:1.55}
 }
 @media(prefers-reduced-motion:reduce){.opening-photo img{animation:none}}
+
+/* Fotografia a tutta finestra, con testata integrata. */
+body:has(.salon-opening) .mast-pk{position:absolute;z-index:5;inset:0 0 auto;margin:auto;border-color:#f1ddba59}
+body:has(.salon-opening) .mast-pk>.button{background:#15100b65;border-color:#f2d1a588}
+.campaign.salon-opening{width:100%;max-width:none;min-height:100vh;min-height:100svh;grid-template-columns:1fr;align-items:center}
+.campaign.salon-opening::after{content:"";z-index:-1;background:linear-gradient(90deg,#140e09a8 0%,#140e094c 43%,transparent 75%),linear-gradient(180deg,#100b08b8,transparent 23%);pointer-events:none}
+.salon-opening .opening-photo{position:absolute;inset:0;z-index:-2}
+.salon-opening .opening-photo img{object-position:center}
+.salon-opening .opening-photo figcaption{z-index:1}
+.salon-opening .opening-copy{width:min(1360px,100% - 88px);margin:auto;padding:108px 0 94px}
+.salon-opening .opening-copy .eyebrow{color:#f3d09e}
+.salon-opening .opening-description{color:#fff3e5}
+@media(max-width:780px){
+ body:has(.salon-opening) .mast-pk{width:calc(100% - 30px)}
+ .campaign.salon-opening{min-height:100vh;min-height:100svh;align-items:end}
+ .campaign.salon-opening::after{background:linear-gradient(0deg,#120c08f0 1%,#120c08b3 30%,transparent 67%),linear-gradient(180deg,#100b08cc,transparent 24%)}
+ .salon-opening .opening-copy{width:calc(100% - 40px);padding:112px 0 68px}
+ .salon-opening .opening-photo{aspect-ratio:auto}
+ .salon-opening .opening-photo img{object-position:55% center}
+ .salon-opening .opening-photo figcaption{bottom:9px;font-size:.65rem}
+}

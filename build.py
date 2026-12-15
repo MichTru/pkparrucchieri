@@ -49,7 +49,7 @@ def homepage(night=False):
           <p class="opening-description">Taglio uomo e donna, colore e acconciature.</p>
           <div class="campaign-actions">{cta()}<a href="#percorsi">Esplora i servizi</a></div>
         </div>
-        <figure class="opening-photo">{photo('salone-3','Reception e postazioni nel salone PK', early=True)}<figcaption>Il salone PK · Via Foro Boario 30</figcaption></figure>
+        <figure class="opening-photo"><picture><source media="(max-width:780px)" srcset="media/hero-cinema-mobile.webp"><img src="media/hero-cinema.webp" srcset="media/hero-cinema-mid.webp 1440w, media/hero-cinema.webp 2560w" sizes="100vw" width="2560" height="1440" fetchpriority="high" alt="Atmosfera del concept PK con poltrone e specchi illuminati da luce calda"></picture><figcaption>Immagine di campagna illustrativa</figcaption></figure>
         </section>
         <section class="reference-services" id="percorsi" aria-labelledby="servizi-title">
           <div class="reference-inner">
