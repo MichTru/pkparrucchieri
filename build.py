@@ -38,6 +38,14 @@ woman = ('donna','Acconciatura raccolta con onde e schiariture')
 salon = ('salone','Specchi e postazioni nel salone PK al Globo')
 def tile(asset, title, copy, href, label):
     return f'<article class="tile">{photo(*asset)}<div class="tile-body"><h3>{title}</h3><p>{copy}</p>{cta(href,label,"clean")}</div></article>'
+def profile_icon(profile):
+    figures = {
+        'uomo': '<circle cx="12" cy="5" r="2"/><path d="M7.5 13.5v-2a3.5 3.5 0 0 1 3.5-3.5h2a3.5 3.5 0 0 1 3.5 3.5v2M10 12v8m4-8v8"/>',
+        'donna': '<circle cx="12" cy="5" r="2"/><path d="M10 8.5h4l3 7h-3v4.5m-4 0v-4.5H7l3-7Z"/>',
+        'all': '<circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><path d="M3 19v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2m1-6h3a4 4 0 0 1 4 4v2"/>',
+    }
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{figures[profile]}</svg>'
+
 def service_choice(category, name, copy, asset, slug):
     href = f'appuntamento.html?servizio={slug}'
     return f'<article class="explorer-item" data-category="{category}"><a class="explorer-card" href="{href}" aria-label="Richiedi appuntamento: {name.lower()}"><div class="explorer-image">{photo(*asset)}</div><div class="explorer-caption"><div><h3>{name}</h3><p>{copy}</p></div><span class="explorer-action" aria-hidden="true">↗</span></div></a></article>'
@@ -58,9 +66,9 @@ def homepage(night=False):
           <div class="reference-inner explorer-layout">
             <div class="explorer-intro" data-reveal><h2 id="servizi-title">Scegli il servizio.</h2>
               <div class="service-filters" aria-label="Filtra servizi" hidden>
-                <button type="button" aria-pressed="true" data-filter="all">Tutti</button>
-                <button type="button" aria-pressed="false" data-filter="uomo">Uomo</button>
-                <button type="button" aria-pressed="false" data-filter="donna">Donna</button>
+                <button type="button" aria-pressed="true" data-filter="all">{profile_icon("all")}<span>Tutti</span></button>
+                <button type="button" aria-pressed="false" data-filter="uomo">{profile_icon("uomo")}<span>Uomo</span></button>
+                <button type="button" aria-pressed="false" data-filter="donna">{profile_icon("donna")}<span>Donna</span></button>
               </div>
             </div>
             <div class="explorer-list">
@@ -105,14 +113,29 @@ def path_page(key, asset, lead):
 options = ''.join(f'<optgroup label="{key.title()}">'+''.join(f'<option value="{slug}">{name}</option>' for slug,name,_ in items)+'</optgroup>' for key, items in services.items())
 booking_form = f"""
 <form class="form booking-form" id="richiesta">
-<label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option>{options}</select></label>
-<div class="booking-when">
-  <label>Giorno preferito<input type="date" id="giorno" required></label>
-  <label>Fascia oraria<select id="fascia" required><option value="">Scegli una fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
-</div>
-<div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div>
-<p class="note" id="modalita">Modalità demo. Puoi provare il modulo senza inviare dati.</p>
-<button class="button" type="submit">Verifica il riepilogo</button><div id="riepilogo" role="status" tabindex="-1" hidden></div></form>"""
+  <ol class="booking-steps" aria-label="Passaggi della richiesta" hidden><li aria-current="step">Servizio</li><li>Quando</li><li>Riepilogo</li></ol>
+  <div data-booking-stage="0">
+    <h3 class="booking-stage-title" tabindex="-1">Che servizio desideri?</h3>
+    <label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option>{options}</select></label>
+  </div>
+  <div data-booking-stage="1">
+    <h3 class="booking-stage-title" tabindex="-1">Quando preferisci venire?</h3>
+    <div class="booking-dates" aria-label="Prossimi giorni" hidden></div>
+    <div class="booking-when">
+      <label>Giorno preferito<input type="date" id="giorno" required></label>
+      <label>Fascia oraria<select id="fascia" required><option value="">Scegli una fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
+    </div>
+    <div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div>
+  </div>
+  <div data-booking-stage="2" hidden>
+    <h3 class="booking-stage-title" tabindex="-1">Controlla la richiesta.</h3>
+    <dl class="booking-review"><div><dt>Servizio</dt><dd data-review="service"></dd></div><div><dt>Giorno preferito</dt><dd data-review="date"></dd></div><div><dt>Fascia</dt><dd data-review="time"></dd></div><div data-review-contact hidden><dt>Telefono</dt><dd data-review="phone"></dd></div></dl>
+  </div>
+  <p class="note" id="modalita">Modalità demo. Puoi provare il modulo senza inviare dati.</p>
+  <div class="booking-controls"><button class="button clean booking-back" type="button" hidden>Indietro</button><button class="button" type="submit">Verifica il riepilogo</button></div>
+  <div id="riepilogo" role="status" tabindex="-1" hidden></div>
+</form>"""
+
 booking_help = '<p class="note booking-help">Preferisci parlare con noi? <a href="tel:+39054527528">Chiama il salone</a>.</p>'
 booking_dialog = f'<dialog class="booking-dialog" aria-labelledby="booking-title"><div class="booking-heading"><h2 id="booking-title">Richiedi appuntamento</h2><button class="booking-close" type="button" aria-label="Chiudi appuntamento">×</button></div>{booking_form}{booking_help}</dialog>'
 appointment = intro('PK Parrucchieri','Richiedi appuntamento','Scegli il servizio e indica quando preferisci venire.')+f'<section class="section">{booking_form}{booking_help}</section>'
@@ -134,7 +157,7 @@ def layout(filename, body, night=False, concept=False):
     return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo.jpg"><link rel="stylesheet" href="stile.css"></head>
     <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
-    <header class="mast mast-pk wrap"><a class="brand" href="index.html"><img src="media/logo.jpg" alt="" width="52" height="52"><span>PK Parrucchieri</span></a>
+    <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><span class="brand-monogram" aria-hidden="true">PK</span><span class="brand-label">Parrucchieri</span></a>
     <nav aria-label="Menu principale">{links}</nav><details class="mobile-navigation"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu mobile">{links}<a href="contatti.html">Contatti</a></nav></details>{cta(label="Appuntamento")}</header>
     <main class="wrap" id="contenuto">{body}</main>
     <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone">{links}<a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>

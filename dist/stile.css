@@ -486,3 +486,56 @@ body:has(.salon-opening) .mast-pk{
  .explorer-item p{font-size:.73rem}
 }
 @media(prefers-reduced-motion:reduce){.explorer-image img,.mobile-navigation summary span{transition:none!important}}
+
+/* Controlli traslucidi, con fondo leggibile anche senza blur. */
+:root{--glass-fill:#2b2723ee;--glass-edge:#ffffff31;--glass-light:#ffffff17}
+.mast-pk .brand{gap:10px}
+.brand-monogram{display:grid;place-items:center;min-width:36px;font:400 1.65rem/.9 var(--serif);letter-spacing:-.13em;padding-right:.12em;color:#faf3ea}
+.brand-label{text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;color:#efe7dd}
+.service-filters,.booking-dialog,.mobile-navigation summary,.mast-pk>.button{
+ background:linear-gradient(145deg,var(--glass-light),transparent 54%),var(--glass-fill);
+ border:1px solid var(--glass-edge);
+ box-shadow:inset 0 1px 0 #ffffff24,0 6px 22px #00000020;
+}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){
+ .service-filters,.booking-dialog,.mobile-navigation summary,.mast-pk>.button{
+  --glass-fill:#27231faa;
+  -webkit-backdrop-filter:blur(20px) saturate(135%);backdrop-filter:blur(20px) saturate(135%);
+ }
+}
+.service-filters{display:inline-flex;flex-wrap:nowrap;gap:3px;padding:4px;border-radius:20px;align-self:start;max-width:100%}
+.service-filters button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;min-height:44px;padding:5px 12px;border-radius:15px;font-size:.84rem;white-space:nowrap;transition:background .22s,color .22s}
+.service-filters button svg{width:21px;height:21px;flex:none}
+.service-filters [aria-pressed=true]{background:linear-gradient(155deg,#fff1d9,#e7c493);color:#24190e;border-color:#fff1d985;box-shadow:0 2px 6px #0004}
+.booking-dialog{border-radius:29px;--glass-fill:#29231eee;color:#fff4e8;padding:clamp(17px,5vw,32px)}
+.booking-dialog::backdrop{background:#0e0907b8}
+.booking-heading{margin-bottom:13px;border-bottom:1px solid #ffffff24;padding-bottom:13px}
+.booking-heading h2{font:650 clamp(1.45rem,4vw,2.1rem)/1.08 system-ui,-apple-system,sans-serif;letter-spacing:-.055em;align-self:center}
+.booking-close{border-color:var(--glass-edge);background:#ffffff0b}
+.booking-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0 0 19px}
+.booking-steps li{border-top:2px solid #fef0e04f;padding-top:5px;font-size:.8rem;color:#e0d0bf}
+.booking-steps [aria-current=step]{border-color:#f1ce96;font-weight:650;color:#fff1dd}
+.booking-stage-title{font:640 clamp(1.25rem,3vw,1.66rem)/1.2 system-ui,-apple-system,sans-serif;letter-spacing:-.045em;margin:0 0 12px}
+.booking-form .note{margin:11px 0 0}
+.booking-form input,.booking-form select{background:#171411;border:1px solid #9c8165;color:#f9eee2;min-height:47px}
+.booking-dates,.booking-controls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.booking-dates button{background:#ffffff12;color:inherit;border:1px solid #ffffff4a;border-radius:999px;min-height:44px;padding:7px 10px;font-size:.82rem}
+.booking-dates [aria-pressed=true]{background:#f1d0a0;color:#23190e}
+.booking-controls{margin:14px 0 0}
+.booking-controls>[type=submit]{flex:1}
+.booking-controls .button{margin:0}
+.booking-controls .button.clean{color:#fff4e8}
+.booking-controls .button:disabled{opacity:.68}
+.booking-review{margin:0;padding:0 13px;background:#ffffff0d;border:1px solid #ffffff26;border-radius:15px}
+.booking-review div{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;padding:9px 0}
+.booking-review div+div{border-top:1px solid #ffffff24}
+.booking-review dt{font-size:.82rem;color:#e0cebd}
+.booking-review dd{margin:0;font-size:.9rem;font-weight:580}
+.booking-dialog [hidden],.booking-form [hidden],.service-filters[hidden]{display:none}
+@media(max-width:780px){
+ .mast-pk .brand{gap:7px}
+ .brand-monogram{min-width:33px;font-size:1.55rem}
+ .booking-dialog{margin:auto auto 5px}
+ .service-filters button{padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){.service-filters button{transition:none}}
