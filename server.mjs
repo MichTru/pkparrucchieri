@@ -110,7 +110,7 @@ const server = createServer(async (req,res)=>{
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res,405,{errore:'Metodo non disponibile.'});
     const file = path === '/' ? 'index.html' : path.slice(1);
-    if (!files.has(file) && !/^media\/(?:[a-z0-9-]+\.webp|logo\.jpg|salone-loop\.gif|bodoni-(?:Regular|Regular_Italic)\.woff)$/.test(file)) return json(res,404,{errore:'Pagina non trovata.'});
+    if (!files.has(file) && !/^media\/(?:[a-z0-9-]+\.webp|logo\.jpg|salone-loop\.gif|(?:bodoni-(?:Regular|Regular_Italic)|oswald-bold)\.woff)$/.test(file)) return json(res,404,{errore:'Pagina non trovata.'});
     const bytes = await readFile(join(root,file));
     res.writeHead(200,{'Content-Type':mime[extname(file)],'Content-Length':bytes.length,'Cache-Control':file.startsWith('media/')?'public, max-age=86400':'no-cache'});
     res.end(req.method==='HEAD'?undefined:bytes);

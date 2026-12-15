@@ -40,35 +40,36 @@ def tile(asset, title, copy, href, label):
     return f'<article class="tile">{photo(*asset)}<div class="tile-body"><h3>{title}</h3><p>{copy}</p>{cta(href,label,"clean")}</div></article>'
 def homepage(night=False):
     if not night:
-        return f"""<section class="campaign" aria-labelledby="titolo">
+        featured = ('look-a','Acconciatura su capelli castani con riflessi')
+        gallery = ''.join(f'<figure class="portfolio-shot">{photo(*asset)}<figcaption>{caption}</figcaption></figure>' for asset,caption in [(man,'Sfumatura corta'),(woman,'Raccolto con onde'),(('look-b','Raccolto mosso visto di profilo'),'Raccolto mosso'),(('look-c','Chignon con fermaglio'),'Chignon')])
+        return f"""<section class="campaign reference-hero" aria-labelledby="titolo">
         <picture class="campaign-photo"><source media="(max-width:780px)" srcset="media/campagna-mobile.webp"><img src="media/campagna.webp" fetchpriority="high" alt="Ritratto editoriale di due modelli con taglio corto e capelli lunghi mossi"></picture>
         <div class="campaign-copy">
-          <div class="campaign-kicker"><span></span> Parrucchieri a Lugo</div>
-          <h1 id="titolo"><span>Il carattere</span><em>di un taglio.</em></h1>
+          <div class="campaign-kicker"><span></span> PK Parrucchieri · Lugo</div>
+          <h1 id="titolo"><span>Il tuo prossimo</span><em>look.</em></h1>
+          <p>Taglio uomo e donna, colore e acconciature.</p>
           <div class="campaign-actions">{cta()}<a href="#percorsi">Esplora i servizi <span aria-hidden="true">↓</span></a></div>
         </div>
         <div class="campaign-foot"><span>Centro Commerciale Globo · Lugo</span><span>Immagine di campagna illustrativa</span></div>
         </section>
-        <div class="service-index" aria-label="Percorsi del salone"><a href="uomo.html">Uomo <small>Taglio e sfumatura</small></a><a href="donna.html">Donna <small>Taglio, colore e acconciature</small></a><a href="salone.html">Il salone <small>Al Globo, a Lugo</small></a></div>
-        <section class="edition" id="percorsi">
-          <div class="ed-head" data-reveal><p class="eyebrow">I servizi</p><h2>Uomo e <em>Donna.</em></h2></div>
-          <div class="ed-paths">
-            <a class="ed-path" href="uomo.html" data-reveal><div class="ed-photo">{photo(*man)}</div><div class="ed-label"><div><h3>Uomo</h3><span>Taglio e sfumatura</span></div><b aria-hidden="true">↗</b></div></a>
-            <a class="ed-path" href="donna.html" data-reveal><div class="ed-photo">{photo(*woman)}</div><div class="ed-label"><div><h3>Donna</h3><span>Taglio, colore e acconciature</span></div><b aria-hidden="true">↗</b></div></a>
-          </div>
-        </section>
-        <section class="folio" aria-labelledby="portfolio-title">
-          <div class="folio-inner" data-reveal>
-            <div class="folio-copy"><p class="eyebrow">I lavori di PK</p><h2 id="portfolio-title">Da <em>vicino.</em></h2>
-            <div class="photo-controls" aria-label="Seleziona un lavoro"><button type="button" aria-controls="foto-lavori" aria-pressed="true" data-photo="0">Acconciatura</button><button type="button" aria-controls="foto-lavori" aria-pressed="false" data-photo="1">Sfumatura</button></div>
-            {cta('lavori.html','Tutti i lavori','clean')}</div>
-            <div class="portfolio-window" id="foto-lavori">
-              <figure class="portfolio-shot">{photo(*woman)}<figcaption>Acconciatura raccolta con onde</figcaption></figure>
-              <figure class="portfolio-shot">{photo(*man)}<figcaption>Taglio sfumato con dettaglio laterale</figcaption></figure>
+        <section class="reference-services" id="percorsi" aria-labelledby="servizi-title">
+          <div class="reference-inner">
+            <div class="reference-heading" data-reveal><h2 id="servizi-title">I servizi</h2><a href="donna.html">Tutti i servizi donna</a></div>
+            <div class="reference-cards">
+              <a class="reference-card" href="uomo.html" data-reveal>{photo(*man)}<div><h3>Taglio uomo</h3><span>Taglio e sfumatura</span></div><b aria-hidden="true">↗</b></a>
+              <a class="reference-card" href="donna.html#servizio-colore" data-reveal>{photo(*featured)}<div><h3>Colore</h3><span>Colore e balayage</span></div><b aria-hidden="true">↗</b></a>
+              <a class="reference-card" href="donna.html#servizio-acconciatura" data-reveal>{photo(*woman)}<div><h3>Styling</h3><span>Taglio donna e acconciature</span></div><b aria-hidden="true">↗</b></a>
             </div>
           </div>
         </section>
-        <section class="ed-visit" data-reveal><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/salone-620.webp"><img src="media/salone-loop.gif" loading="lazy" decoding="async" width="420" height="260" alt="Tre inquadrature degli interni del salone PK"></picture><div><p class="eyebrow">Il salone</p><h2>Al Globo, <em>a Lugo.</em></h2><p>Via Foro Boario 30, Lugo (RA)</p>{cta('contatti.html','Orari e indicazioni','clean')}</div></section>
+        <section class="reference-gallery" aria-labelledby="portfolio-title">
+          <div class="reference-inner reference-gallery-layout" data-reveal>
+            <div class="folio-copy"><h2 id="portfolio-title">Lavori<br>dal salone</h2><p>Tagli e acconciature realizzati da PK.</p>{cta('lavori.html','Guarda la galleria','clean')}</div>
+            <div class="reference-portfolio"><div class="portfolio-window" id="foto-lavori" tabindex="0" aria-label="Scorri i lavori di PK">{gallery}</div>
+            <div class="photo-controls" aria-label="Seleziona un lavoro"><button type="button" aria-controls="foto-lavori" aria-pressed="true" data-photo="0">Sfumatura</button><button type="button" aria-controls="foto-lavori" aria-pressed="false" data-photo="1">Onde</button><button type="button" aria-controls="foto-lavori" aria-pressed="false" data-photo="2">Raccolto</button><button type="button" aria-controls="foto-lavori" aria-pressed="false" data-photo="3">Chignon</button></div></div>
+          </div>
+        </section>
+        <section class="reference-visit" data-reveal><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/salone-620.webp"><img src="media/salone-loop.gif" loading="lazy" decoding="async" width="420" height="260" alt="Tre inquadrature degli interni del salone PK"></picture><div><h2>Ti aspettiamo<br>al Globo.</h2><p>Via Foro Boario 30, Lugo (RA)</p>{cta('contatti.html','Orari e indicazioni','clean')}</div></section>
         <a class="back-top" href="#contenuto" aria-label="Torna all’inizio">↑</a><a class="mobile-book" href="appuntamento.html">Richiedi appuntamento</a>
         """
     title = 'PK.<br>Il tuo <em>salone.</em>' if night else 'Parrucchieri<br>a <em>Lugo.</em>'
@@ -82,7 +83,7 @@ def homepage(night=False):
     visit = f'<div class="split">{photo(*salon)}<div><p>Centro Commerciale Globo<br>Via Foro Boario 30, Lugo (RA)</p>{cta("contatti.html","Orari e indicazioni","clean")}</div></div>'
     return hero+section('Uomo e Donna',cards)+section('Al Globo, a Lugo',visit)
 def path_page(key, asset, lead):
-    rows = ''.join(f'<article class="service"><div><h3>{name}</h3><p>{copy}</p></div>{cta("appuntamento.html?servizio="+slug,"Richiedi "+("consulenza" if slug in {"colore","balayage","cheratina"} else "appuntamento"),"clean")}</article>' for slug,name,copy in services[key])
+    rows = ''.join(f'<article class="service" id="servizio-{slug}"><div><h3>{name}</h3><p>{copy}</p></div>{cta("appuntamento.html?servizio="+slug,"Richiedi "+("consulenza" if slug in {"colore","balayage","cheratina"} else "appuntamento"),"clean")}</article>' for slug,name,copy in services[key])
     return f'<section class="service-feature"><div><p class="eyebrow">PK Parrucchieri · {key.title()}</p><h1>{pages[key+".html"][2]}</h1><p class="lede">{lead}</p><a class="button clean" href="#servizi">Esplora i servizi</a></div><figure>{photo(*asset, early=True)}</figure></section><section id="servizi" class="section service-list"><h2>I servizi</h2>{rows}</section>'
 
 options = ''.join(f'<optgroup label="{key.title()}">'+''.join(f'<option value="{slug}">{name}</option>' for slug,name,_ in items)+'</optgroup>' for key, items in services.items())

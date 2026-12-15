@@ -46,7 +46,10 @@ function renderPage(){
   const page = Object.hasOwn(pages,url.pathname.slice(1)) ? url.pathname.slice(1) : 'index.html';
   container.innerHTML = pages[page];
   if (page === 'appuntamento.html') activateBooking(url.search);
-  if (!url.hash) window.scrollTo(0,0);
+  if (url.hash) {
+    const target = container.querySelector(url.hash);
+    if (target) { target.tabIndex = -1; target.focus(); target.scrollIntoView(); }
+  } else window.scrollTo(0,0);
   activateMotion(container);
   document.title = (container.querySelector('h1')?.innerText || 'PK Parrucchieri').trim() + ' · PK';
 }
@@ -63,7 +66,7 @@ container.addEventListener('click', event => {
     target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     return;
   }
-  if (!Object.hasOwn(pages,href.split('?')[0])) return;
+  if (!Object.hasOwn(pages,href.split(/[?#]/)[0])) return;
   event.preventDefault();
   if (location.hash.slice(1) === href) renderPage();
   else location.hash = href;
