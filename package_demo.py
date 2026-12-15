@@ -6,6 +6,7 @@ work = Path(__file__).parent
 dist = work/'dist'
 css = (dist/'stile.css').read_text()
 css = re.sub(r'url\((media/[^)]+\.woff)\)', lambda match: 'url(data:font/woff;base64,'+base64.b64encode((dist/match[1]).read_bytes()).decode()+')', css)
+agenda = (dist/'agenda-demo.js').read_text().removesuffix('activateAgenda();\n')
 js = (dist/'richiesta.js').read_text().removesuffix('activateBooking();\n')
 motion = (dist/'motion.js').read_text().removesuffix('activateMotion();\n')
 def embed_page(path, inline_js=True):
@@ -49,6 +50,7 @@ function renderPage(){
   screen.append(...container.childNodes);
   container.append(screen);
   activateBooking(screen, url.search, false);
+  activateAgenda(screen);
   if (url.hash) {
     const target = container.querySelector(url.hash);
     if (target) { target.tabIndex = -1; target.focus(); target.scrollIntoView(); }
@@ -74,6 +76,7 @@ container.addEventListener('click', event => {
   if (location.hash.slice(1) === href) renderPage();
   else location.hash = href;
 });
+'''+agenda+'''
 '''+js+'''
 '''+motion+'''
 window.addEventListener('hashchange', renderPage);

@@ -50,15 +50,40 @@ function activateMotion(root = document) {
   const filters = root.querySelector('.service-filters');
   if (filters) {
     filters.hidden = false;
-    filters.addEventListener('click', event => {
-      const button = event.target.closest('[data-filter]');
-      if (!button) return;
-      const selected = button.dataset.filter;
-      filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      root.querySelectorAll('[data-category]').forEach(item => {
-        item.hidden = selected !== 'all' && item.dataset.category !== selected;
-      });
+    const carousel=root.querySelector('.explorer-list');
+    function filter(category) {
+      filters.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.filter===category)));
+      root.querySelectorAll('[data-category]').forEach(item=>{item.hidden=category!=='all'&&item.dataset.category!==category;});
+      carousel.scrollLeft=0;
+    }
+    filters.addEventListener('click',event=>{
+      const button=event.target.closest('[data-filter]');
+      if(button)filter(button.dataset.filter);
     });
+    root.querySelectorAll('[data-start-filter]').forEach(link=>{
+      link.addEventListener('click',()=>filter(link.dataset.startFilter));
+    });
+    const controls=root.querySelector('.explorer-carousel-controls');
+    if(controls){
+      controls.hidden=false;
+      const previous=controls.querySelector('[data-slide="-1"]');
+      const next=controls.querySelector('[data-slide="1"]');
+      function update(){
+        previous.disabled=carousel.scrollLeft<2;
+        next.disabled=carousel.scrollLeft+carousel.clientWidth>=carousel.scrollWidth-2;
+      }
+      controls.addEventListener('click',event=>{
+        const button=event.target.closest('[data-slide]');
+        const card=carousel.querySelector('.explorer-item:not([hidden])');
+        if(!button||!card)return;
+        carousel.scrollBy({left:Number(button.dataset.slide)*(card.offsetWidth+12),behavior:reduced?'instant':'smooth'});
+      });
+      carousel.addEventListener('scroll',update,{passive:true});
+      filters.addEventListener('click',update);
+      root.querySelectorAll('[data-start-filter]').forEach(link=>link.addEventListener('click',update));
+      if('ResizeObserver' in window)new ResizeObserver(update).observe(carousel);
+      update();
+    }
   }
   root.querySelector('.mobile-navigation')?.addEventListener('click', event => {
     if (event.target.closest('a')) event.currentTarget.open = false;

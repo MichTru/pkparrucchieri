@@ -32,7 +32,7 @@ const purge = db.prepare("DELETE FROM richieste WHERE id = ?");
 const services = new Set(['taglio-uomo','taglio-donna','acconciatura','colore','balayage','cheratina']);
 const times = new Set(['Mattina','Primo pomeriggio','Tardo pomeriggio']);
 const states = new Set(['nuova','confermata','chiusa']);
-const files = new Set(['index.html','uomo.html','donna.html','contatti.html','salone.html','lavori.html','appuntamento.html','stile.css','motion.js','richiesta.js','gestione.html','gestione.js','politica-dati.html']);
+const files = new Set(['index.html','uomo.html','donna.html','contatti.html','salone.html','lavori.html','appuntamento.html','stile.css','motion.js','richiesta.js','agenda-demo.js','agenda-demo.html','gestione.html','gestione.js','politica-dati.html']);
 const mime = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.gif':'image/gif','.woff':'font/woff' };
 
 function json(res, code, payload) {
@@ -69,7 +69,7 @@ const server = createServer(async (req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('X-Frame-Options','DENY');
   res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
   try {
     const url = new URL(req.url,'http://localhost');
     const path = url.pathname;

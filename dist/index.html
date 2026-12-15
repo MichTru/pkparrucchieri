@@ -7,7 +7,7 @@
         <div class="opening-copy">
           <h1 id="titolo">Capelli, a modo tuo.</h1>
           <p class="opening-description">Taglio, colore e styling a Lugo.</p>
-          <div class="campaign-actions"><a class="button " href="appuntamento.html">Prenota</a><a href="#percorsi">Scopri i servizi</a></div>
+          <div class="campaign-actions"><a class="button " href="appuntamento.html">Prenota</a><a href="#percorsi" data-start-filter="uomo">Uomo</a><a href="#percorsi" data-start-filter="donna">Donna</a></div>
         </div>
         <figure class="opening-photo"><picture><source media="(max-width:780px)" srcset="media/hero-piega-mobile.webp"><img src="media/hero-piega.webp" srcset="media/hero-piega-mid.webp 1440w, media/hero-piega.webp 2280w" sizes="100vw" width="2280" height="1282" fetchpriority="high" alt="Ritratto di campagna con piega a onde e monogramma PK"></picture><figcaption>Immagine di campagna illustrativa</figcaption></figure>
         </section>
@@ -20,11 +20,13 @@
                 <button type="button" aria-pressed="false" data-filter="donna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M10 8.5h4l3 7h-3v4.5m-4 0v-4.5H7l3-7Z"/></svg><span>Donna</span></button>
               </div>
             </div>
-            <div class="explorer-list">
-              <article class="explorer-item" data-category="uomo"><div class="explorer-card"><div class="explorer-image"><img src="media/uomo-620.webp" srcset="media/uomo-620.webp 620w, media/uomo-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Taglio corto con sfumatura e dettaglio rasato" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Taglio uomo</h3><p>Per rinfrescare il taglio o definire la sfumatura.</p><a class="explorer-select" href="appuntamento.html?servizio=taglio-uomo" aria-label="Scegli taglio uomo">Scegli<span aria-hidden="true"> ↗</span></a></div></div></article>
-              <article class="explorer-item" data-category="donna"><div class="explorer-card"><div class="explorer-image"><img src="media/donna-620.webp" srcset="media/donna-620.webp 620w, media/donna-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura raccolta con onde e schiariture" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Taglio donna</h3><p>Per cambiare lunghezza o dare forma ai capelli.</p><a class="explorer-select" href="appuntamento.html?servizio=taglio-donna" aria-label="Scegli taglio donna">Scegli<span aria-hidden="true"> ↗</span></a></div></div></article>
-              <article class="explorer-item" data-category="donna"><div class="explorer-card"><div class="explorer-image"><img src="media/look-a-620.webp" srcset="media/look-a-620.webp 620w, media/look-a-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura su capelli castani con riflessi" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Colore e balayage</h3><p>Per ritoccare il colore o valutare una schiaritura.</p><a class="explorer-select" href="appuntamento.html?servizio=balayage" aria-label="Scegli colore e balayage">Scegli<span aria-hidden="true"> ↗</span></a></div></div></article>
-              <article class="explorer-item" data-category="donna"><div class="explorer-card"><div class="explorer-image"><img src="media/look-b-620.webp" srcset="media/look-b-620.webp 620w, media/look-b-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Raccolto mosso visto di profilo" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Acconciature</h3><p>Per un raccolto o uno styling da occasione.</p><a class="explorer-select" href="appuntamento.html?servizio=acconciatura" aria-label="Scegli acconciature">Scegli<span aria-hidden="true"> ↗</span></a></div></div></article>
+            <div class="explorer-carousel-controls" hidden aria-label="Sfoglia servizi"><button type="button" class="button clean" data-slide="-1" aria-label="Servizio precedente">←</button><button type="button" class="button clean" data-slide="1" aria-label="Servizio successivo">→</button></div>
+            <div class="explorer-list" tabindex="0" aria-label="Schede servizi">
+              <article class="explorer-item" data-category="uomo"><div class="explorer-card"><div class="explorer-image"><img src="media/uomo-620.webp" srcset="media/uomo-620.webp 620w, media/uomo-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Taglio corto con sfumatura e dettaglio rasato" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Taglio uomo</h3><p>Per rinfrescare il taglio o definire la sfumatura.</p><p class="service-metadata">30 min · durata demo<br>Prezzo da confermare</p><div class="card-actions"><a class="explorer-select" href="uomo.html#servizio-taglio-uomo">Scopri</a><a class="button" href="appuntamento.html?servizio=taglio-uomo" aria-label="Prenota taglio uomo">Prenota</a></div></div></div></article>
+              <article class="explorer-item" data-category="donna"><div class="explorer-card"><div class="explorer-image"><img src="media/donna-620.webp" srcset="media/donna-620.webp 620w, media/donna-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura raccolta con onde e schiariture" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Taglio donna</h3><p>Per cambiare lunghezza o dare forma ai capelli.</p><p class="service-metadata">45 min · durata demo<br>Prezzo da confermare</p><div class="card-actions"><a class="explorer-select" href="donna.html#servizio-taglio-donna">Scopri</a><a class="button" href="appuntamento.html?servizio=taglio-donna" aria-label="Prenota taglio donna">Prenota</a></div></div></div></article>
+              <article class="explorer-item" data-category="donna"><div class="explorer-card"><div class="explorer-image"><img src="media/look-a-620.webp" srcset="media/look-a-620.webp 620w, media/look-a-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura su capelli castani con riflessi" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Colore e balayage</h3><p>Per ritoccare il colore o valutare una schiaritura.</p><p class="service-metadata">120 min · durata demo<br>Prezzo da confermare</p><div class="card-actions"><a class="explorer-select" href="donna.html#servizio-balayage">Scopri</a><a class="button" href="appuntamento.html?servizio=balayage" aria-label="Prenota colore e balayage">Prenota</a></div></div></div></article>
+              <article class="explorer-item" data-category="donna"><div class="explorer-card"><div class="explorer-image"><img src="media/look-b-620.webp" srcset="media/look-b-620.webp 620w, media/look-b-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Raccolto mosso visto di profilo" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Acconciature</h3><p>Per un raccolto o uno styling da occasione.</p><p class="service-metadata">60 min · durata demo<br>Prezzo da confermare</p><div class="card-actions"><a class="explorer-select" href="donna.html#servizio-acconciatura">Scopri</a><a class="button" href="appuntamento.html?servizio=acconciatura" aria-label="Prenota acconciature">Prenota</a></div></div></div></article>
+              <article class="explorer-item" data-category="donna"><div class="explorer-card"><div class="explorer-image"><img src="media/look-c-620.webp" srcset="media/look-c-620.webp 620w, media/look-c-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Chignon su capelli scuri" loading="lazy" decoding="async"></div><div class="explorer-caption"><h3>Trattamenti</h3><p>Per valutare il trattamento adatto ai capelli.</p><p class="service-metadata">90 min · durata demo<br>Prezzo da confermare</p><div class="card-actions"><a class="explorer-select" href="donna.html#servizio-cheratina">Scopri</a><a class="button" href="appuntamento.html?servizio=cheratina" aria-label="Prenota trattamenti">Prenota</a></div></div></div></article>
             </div>
           </div>
         </section>
@@ -44,36 +46,43 @@
           </a>
         </aside>
         <section class="reference-visit" data-reveal><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/salone-620.webp"><img src="media/salone-loop.gif" loading="lazy" decoding="async" width="420" height="260" alt="Tre inquadrature degli interni del salone PK"></picture><div><h2>Ti aspettiamo<br>al Globo.</h2><p>Via Foro Boario 30, Lugo (RA)</p><a class="button clean" href="contatti.html">Orari e indicazioni</a></div></section>
-        <a class="back-top" href="#contenuto" aria-label="Torna all’inizio">↑</a><a class="mobile-book" href="appuntamento.html">Richiedi appuntamento</a>
+        <a class="back-top" href="#contenuto" aria-label="Torna all’inizio">↑</a><a class="mobile-book" href="appuntamento.html">Prenota</a>
         </main>
-    <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a><a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">+39 0545 27528</a></span></footer>
+    <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a><a href="contatti.html">Contatti</a><a href="agenda-demo.html">Agenda demo</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">+39 0545 27528</a></span></footer>
     <dialog class="booking-dialog" aria-labelledby="booking-title"><div class="booking-heading"><h2 id="booking-title">Richiedi appuntamento</h2><button class="booking-close" type="button" aria-label="Chiudi appuntamento">×</button></div>
 <form class="form booking-form" id="richiesta">
-  <ol class="booking-steps" aria-label="Passaggi della richiesta" hidden><li aria-current="step">Servizio</li><li>Data e ora</li><li>Riepilogo</li></ol>
+  <ol class="booking-steps" aria-label="Passaggi della richiesta" hidden><li aria-current="step">Servizio</li><li>Parrucchiere</li><li>Data e ora</li><li>Riepilogo</li></ol>
   <div data-booking-stage="0">
     <h3 class="booking-stage-title" tabindex="-1">Che servizio desideri?</h3>
     <label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option><optgroup label="Uomo"><option value="taglio-uomo">Taglio uomo</option></optgroup><optgroup label="Donna"><option value="taglio-donna">Taglio donna</option><option value="acconciatura">Acconciatura</option><option value="colore">Colore</option><option value="balayage">Balayage</option><option value="cheratina">Cheratina</option></optgroup></select></label>
+    <fieldset class="booking-kind" hidden><legend>Come vuoi iniziare?</legend><label><input type="radio" name="tipo" value="servizio" checked> Prenota il servizio</label><label><input type="radio" name="tipo" value="consulenza"> Parti da una consulenza</label><label>Foto di riferimento, facoltativa<input type="file" id="foto-riferimento" accept="image/*"></label><p class="note">La foto resta nel browser durante la prova.</p><img class="booking-photo" alt="Anteprima della foto di riferimento" hidden></fieldset>
   </div>
-  <div data-booking-stage="1">
+  <div data-booking-stage="1" hidden>
+    <h3 class="booking-stage-title" tabindex="-1">Con chi vuoi venire?</h3>
+    <fieldset class="booking-team"><legend>Parrucchiere <small>· Profili di esempio</small></legend><div class="booking-people"></div></fieldset>
+  </div>
+  <div data-booking-stage="2">
     <h3 class="booking-stage-title" tabindex="-1">Quando preferisci venire?</h3>
     <div class="booking-dates" aria-label="Prossimi giorni" hidden></div>
+    <div class="calendar-actions" hidden><button type="button" class="button clean booking-first">Primo posto libero</button><button type="button" class="button clean booking-month" aria-expanded="false">Calendario</button></div>
     <div class="booking-when">
       <label>Giorno preferito<input type="date" id="giorno" required></label>
       <label>Fascia oraria<select id="fascia" required><option value="">Scegli una fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
     </div>
     <div class="booking-slots" hidden>
       <p class="note">Orari dimostrativi</p>
-      <div class="booking-slot-grid" aria-label="Orari disponibili"></div>
+      <div class="slots-period" data-period="Mattina"><p>Mattina</p><div class="booking-slot-grid" aria-label="Orari del mattino"></div></div><div class="slots-period" data-period="Pomeriggio"><p>Pomeriggio</p><div class="booking-slot-grid" aria-label="Orari del pomeriggio"></div></div>
       <p class="booking-slot-status note" role="status"></p>
     </div>
     <div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div>
   </div>
-  <div data-booking-stage="2" hidden>
+  <div data-booking-stage="3" hidden>
     <h3 class="booking-stage-title" tabindex="-1">Controlla la richiesta.</h3>
-    <dl class="booking-review"><div><dt>Servizio</dt><dd data-review="service"></dd></div><div><dt>Giorno preferito</dt><dd data-review="date"></dd></div><div><dt>Orario</dt><dd data-review="time"></dd></div><div data-review-contact hidden><dt>Telefono</dt><dd data-review="phone"></dd></div></dl>
+    <div class="demo-contact" hidden><label>Nome<input id="demo-nome" autocomplete="off" maxlength="36" placeholder="Es. Cliente demo"></label><label>Telefono<input type="tel" id="demo-telefono" autocomplete="off" placeholder="Es. 333 000 0000"></label><button class="button clean demo-fill" type="button">Usa dati di esempio</button></div>
+    <dl class="booking-review"><div><dt>Servizio</dt><dd data-review="service"></dd></div><div><dt>Giorno preferito</dt><dd data-review="date"></dd></div><div><dt>Orario</dt><dd data-review="time"></dd></div><div class="review-person" hidden><dt>Parrucchiere</dt><dd data-review="person"></dd></div><div data-review-contact hidden><dt>Telefono</dt><dd data-review="phone"></dd></div></dl>
   </div>
   <p class="note" id="modalita">Modalità demo. Puoi provare il modulo senza inviare dati.</p>
   <div class="booking-controls"><button class="button clean booking-back" type="button" hidden>Indietro</button><button class="button" type="submit">Verifica il riepilogo</button></div>
-  <div id="riepilogo" role="status" tabindex="-1" hidden></div>
+  <div id="riepilogo" role="status" tabindex="-1" hidden></div><div class="booking-result-actions" hidden><button type="button" class="button clean booking-export">Aggiungi al calendario</button><a class="button clean booking-edit" href="agenda-demo.html">Sposta o annulla</a></div>
 </form><p class="note booking-help">Preferisci parlare con noi? <a href="tel:+39054527528">Chiama il salone</a>.</p></dialog>
-    <script src="richiesta.js" defer></script><script src="motion.js" defer></script></body></html>
+    <script src="agenda-demo.js" defer></script><script src="richiesta.js" defer></script><script src="motion.js" defer></script></body></html>
