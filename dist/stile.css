@@ -539,3 +539,55 @@ body:has(.salon-opening) .mast-pk{
  .service-filters button{padding-inline:9px}
 }
 @media(prefers-reduced-motion:reduce){.service-filters button{transition:none}}
+
+/* Identità PK, nero e oro. */
+:root{
+ --paper:#0e0e0f;--ink:#f7f2eb;--dim:#c7beb0;--line:#5d4a32;--dark:#d6ad70;
+ --gold:#dfb779;--pk-black:#0e0e0f;--pk-raised:#171719;--pk-gold-ink:#251a0d;
+ --glass-fill:#211e1aee;--glass-edge:#d6ae6e55;--glass-light:#f6cb8730;
+}
+body{background:var(--pk-black)}
+body:has(.salon-opening) .mast-pk,.campaign.salon-opening,.reference-services,.reference-gallery,.reviews-wrap,.reference-visit{background:var(--pk-black)}
+.mast-pk .brand>.brand-mark{display:block;width:45px;height:45px;object-fit:contain;background:none;border-radius:0}
+.mast-pk .brand-label{color:var(--gold);font-size:.77rem;letter-spacing:.095em}
+.mast-pk nav a{color:var(--dim)}
+.button,.campaign-actions .button,.mobile-book{
+ background:linear-gradient(145deg,#fae4bc,#dfb779 60%,#c09456);color:var(--pk-gold-ink);border-color:#edcd98;
+ box-shadow:inset 0 1px 0 #fff7da75;
+}
+.button.clean,.mast-pk>.button{background:#1b1917;color:#f1d8ae;border-color:#a47b495c;box-shadow:none}
+.button:hover,.service-filters [aria-pressed=true]:hover{filter:brightness(1.07)}
+.campaign.salon-opening h1{color:var(--ink)}
+.salon-opening .campaign-actions>a:not(.button){color:var(--gold)}
+.salon-opening .opening-photo{border:1px solid #d6ae6e43}
+.explorer-card{background:linear-gradient(155deg,#201c17,var(--pk-raised) 56%);border-color:#e3ba7851;box-shadow:0 6px 21px #00000029}
+.explorer-card:hover,.explorer-card:focus-visible{border-color:var(--gold)}
+.explorer-action{background:#efc88918;border:1px solid #d6ad705d;color:#f3cf95}
+.service-filters{padding:5px;border-radius:999px}
+.service-filters button{border-radius:999px;color:#f0e2ce}
+.service-filters [aria-pressed=true]{background:linear-gradient(145deg,#f5ddaf,#d9aa67);border-color:#efd3a3;color:var(--pk-gold-ink)}
+.reviews-panel{background:radial-gradient(ellipse at 9% 0%,#d1a96b25,transparent 58%),var(--pk-raised);color:var(--ink);border-color:#d6ae6e54}
+.reviews-panel .eyebrow,.reviews-score{color:var(--gold)}
+.reviews-rating{border-color:#d6ae6e65}
+.reviews-date{color:var(--dim)}
+.reference-gallery-layout{border-top-color:#d6ae6e42}
+.reference-portfolio .portfolio-shot figcaption{color:var(--ink);background:#121111e8}
+.booking-dialog{--glass-fill:#181719f1;background:radial-gradient(ellipse at 12% 0%,#d9b67729,transparent 63%),var(--glass-fill);border-color:#d6ae6e68;box-shadow:inset 0 1px 0 #f8d5a036,0 30px 90px #0009}
+.booking-heading,.booking-review div+div{border-color:#d6ae6e45}
+.booking-steps li{border-color:#d6ae6e4a}
+.booking-steps [aria-current=step]{border-color:var(--gold);color:#ffe7c0}
+.booking-form input,.booking-form select{background:#0e0e10;color:var(--ink);border-color:#d6ae6e71}
+.booking-dates [aria-pressed=true]{background:#e3b976;color:var(--pk-gold-ink);border-color:#f6dbac}
+.booking-controls .button.clean{color:#f3d9b0}
+@media(max-width:780px){
+ .mast-pk .brand>.brand-mark{width:37px;height:37px}
+ .mast-pk .brand-label{font-size:.69rem}
+ .mobile-navigation summary{color:#efd5ad;background:#1a1815;border-color:#d6ae6e56}
+}
+@media(max-width:640px){.reviews-rating{border-color:#d6ae6e49}}
+.mast-pk .brand{min-height:44px}
+.service-filters button,.booking-dates button,.explorer-action,.button{transition:background .22s ease,color .22s ease,border-color .22s ease,filter .22s ease}
+.explorer-card:hover .explorer-action,.explorer-card:focus-visible .explorer-action{background:var(--gold);color:var(--pk-gold-ink)}
+.booking-dialog .booking-steps [aria-current=step]{border-top-width:3px;padding-top:4px}
+.booking-form .booking-review{background:#d6ae6e0d;border-color:#d6ae6e45}
+@media(prefers-reduced-motion:reduce){.service-filters button,.booking-dates button,.explorer-action,.button{transition:none}}

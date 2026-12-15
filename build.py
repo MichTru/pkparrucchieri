@@ -155,9 +155,9 @@ def layout(filename, body, night=False, concept=False):
     links = ''.join(f'<a href="{url}"'+(' aria-current="page"' if filename==url else '')+f'>{label}</a>' for url,label in nav_items)
     concept_bar = '<div class="concept-tag wrap">Direzione B · Intima e fotografica · <a href="index.html">Direzione A</a></div>' if concept else ''
     return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo.jpg"><link rel="stylesheet" href="stile.css"></head>
+    <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo-pk-oro.webp"><link rel="stylesheet" href="stile.css"></head>
     <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
-    <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><span class="brand-monogram" aria-hidden="true">PK</span><span class="brand-label">Parrucchieri</span></a>
+    <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><img class="brand-mark" src="media/logo-pk-oro.webp" alt="" width="45" height="45"><span class="brand-label">PK Parrucchieri</span></a>
     <nav aria-label="Menu principale">{links}</nav><details class="mobile-navigation"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu mobile">{links}<a href="contatti.html">Contatti</a></nav></details>{cta(label="Appuntamento")}</header>
     <main class="wrap" id="contenuto">{body}</main>
     <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone">{links}<a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>
