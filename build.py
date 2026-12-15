@@ -42,15 +42,14 @@ def homepage(night=False):
     if not night:
         featured = ('look-a','Acconciatura su capelli castani con riflessi')
         gallery = ''.join(f'<figure class="portfolio-shot">{photo(*asset)}<figcaption>{caption}</figcaption></figure>' for asset,caption in [(man,'Sfumatura corta'),(woman,'Raccolto con onde'),(('look-b','Raccolto mosso visto di profilo'),'Raccolto mosso'),(('look-c','Chignon con fermaglio'),'Chignon')])
-        return f"""<section class="campaign reference-hero" aria-labelledby="titolo">
-        <picture class="campaign-photo"><source media="(max-width:780px)" srcset="media/campagna-mobile.webp"><img src="media/campagna.webp" fetchpriority="high" alt="Ritratto editoriale di due modelli con taglio corto e capelli lunghi mossi"></picture>
-        <div class="campaign-copy">
-          <div class="campaign-kicker"><span></span> PK Parrucchieri · Lugo</div>
-          <h1 id="titolo"><span>Il tuo prossimo</span><em>look.</em></h1>
-          <p>Taglio uomo e donna, colore e acconciature.</p>
-          <div class="campaign-actions">{cta()}<a href="#percorsi">Esplora i servizi <span aria-hidden="true">↓</span></a></div>
+        return f"""<section class="campaign salon-opening" aria-labelledby="titolo">
+        <div class="opening-copy">
+          <p class="eyebrow">Centro Commerciale Globo · Lugo</p>
+          <h1 id="titolo">PK<br>Parrucchieri</h1>
+          <p class="opening-description">Taglio uomo e donna, colore e acconciature.</p>
+          <div class="campaign-actions">{cta()}<a href="#percorsi">Esplora i servizi</a></div>
         </div>
-        <div class="campaign-foot"><span>Centro Commerciale Globo · Lugo</span><span>Immagine di campagna illustrativa</span></div>
+        <figure class="opening-photo">{photo('salone-3','Reception e postazioni nel salone PK', early=True)}<figcaption>Il salone PK · Via Foro Boario 30</figcaption></figure>
         </section>
         <section class="reference-services" id="percorsi" aria-labelledby="servizi-title">
           <div class="reference-inner">
@@ -104,15 +103,16 @@ contents = {
 }
 def layout(filename, body, night=False, concept=False):
     title,description,_ = pages['index.html' if concept else filename]
-    links = ''.join(f'<a href="{url}"'+(' aria-current="page"' if filename==url else '')+f'>{label}</a>' for url,label in labels.items())
+    nav_items = [('index.html#percorsi','Servizi'),('lavori.html','Lavori'),('salone.html','Salone')]
+    links = ''.join(f'<a href="{url}"'+(' aria-current="page"' if filename==url else '')+f'>{label}</a>' for url,label in nav_items)
     concept_bar = '<div class="concept-tag wrap">Direzione B · Intima e fotografica · <a href="index.html">Direzione A</a></div>' if concept else ''
     return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo.jpg"><link rel="stylesheet" href="stile.css"></head>
     <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
-    <header class="mast wrap"><a class="brand" href="index.html"><img src="media/logo.jpg" alt="" width="53" height="53"><span>PK Parrucchieri<small>Lugo · Il Globo</small></span></a>
+    <header class="mast mast-pk wrap"><a class="brand" href="index.html"><img src="media/logo.jpg" alt="" width="52" height="52"><span>PK Parrucchieri</span></a>
     <nav aria-label="Menu principale">{links}</nav>{cta(label="Appuntamento")}</header>
     <main class="wrap" id="contenuto">{body}</main>
-    <footer class="footer wrap"><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>
+    <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone">{links}<a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>
     <script src="motion.js" defer></script></body></html>'''
 for filename, body in contents.items():
     (root/filename).write_text(layout(filename, body))
