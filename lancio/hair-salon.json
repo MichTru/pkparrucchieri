@@ -1,0 +1,16 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "@id": "https://www.pkparrucchieri.com/#salone",
+  "url": "https://www.pkparrucchieri.com/",
+  "name": "PK Parrucchieri",
+  "telephone": "+39054527528",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Via Foro Boario 30",
+    "addressLocality": "Lugo",
+    "addressRegion": "RA",
+    "postalCode": "48022",
+    "addressCountry": "IT"
+  }
+}

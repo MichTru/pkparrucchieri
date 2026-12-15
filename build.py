@@ -1,0 +1,122 @@
+from pathlib import Path
+from html import escape
+import json
+
+root = Path(__file__).parent / 'dist'
+pages = {
+    'index.html': ('Parrucchiere a Lugo, al Globo | PK Parrucchieri', 'Taglio uomo e donna, colore e acconciature al Centro Commerciale Globo di Lugo.', 'PK Parrucchieri a Lugo'),
+    'uomo.html': ('Taglio uomo a Lugo | PK Parrucchieri', 'Scopri il percorso uomo di PK a Lugo, dal taglio classico alla sfumatura.', 'Taglio uomo a Lugo'),
+    'donna.html': ('Taglio donna, colore e balayage a Lugo | PK Parrucchieri', 'Taglio, acconciature, colore, balayage e cheratina da PK Parrucchieri a Lugo.', 'Taglio e colore donna'),
+    'lavori.html': ('I lavori di PK Parrucchieri | Lugo', 'Guarda i lavori di taglio uomo e acconciatura pubblicati da PK Parrucchieri.', 'I lavori di PK'),
+    'salone.html': ('Il salone e il team | PK Parrucchieri a Lugo', 'Conosci il salone PK al Centro Commerciale Globo e scopri i percorsi Uomo e Donna.', 'Il salone al Globo'),
+    'contatti.html': ('Contatti e indicazioni | PK Parrucchieri Lugo', 'Indirizzo, recapiti e indicazioni per PK Parrucchieri al Centro Commerciale Globo.', 'Vieni al Globo'),
+    'appuntamento.html': ('Richiedi appuntamento | PK Parrucchieri', 'Prova il percorso per richiedere un appuntamento dal cellulare.', 'Richiedi appuntamento'),
+}
+labels = {'uomo.html':'Uomo','donna.html':'Donna','lavori.html':'Lavori','salone.html':'Salone','contatti.html':'Contatti'}
+phone = '+39 0545 27528'
+maps = 'https://www.google.com/maps/search/?api=1&amp;query=PK+Parrucchieri+Via+Foro+Boario+30+Lugo'
+services = {
+ 'uomo': [('taglio-uomo','Taglio uomo','Per rivedere la forma del taglio o mantenere quella che hai già.')],
+ 'donna': [
+ ('taglio-donna','Taglio donna','Per definire lunghezza, volume e forma con il team.'),
+ ('acconciatura','Acconciatura','Per valutare raccolti, onde e altre idee di styling.'),
+ ('colore','Colore','Per parlare di tonalità, ricrescita o mantenimento.'),
+ ('balayage','Balayage','Per valutare il punto di partenza e il risultato desiderato con il team.'),
+ ('cheratina','Cheratina','Chiedi al salone se il trattamento è adatto alla tua routine e al tuo capello.')]
+}
+def photo(asset, alt, early=False):
+    mode = 'fetchpriority="high"' if early else 'loading="lazy" decoding="async"'
+    return f'<img src="media/{asset}-620.webp" srcset="media/{asset}-620.webp 620w, media/{asset}-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="{alt}" {mode}>'
+def cta(href='appuntamento.html', label='Richiedi appuntamento', style=''):
+    return f'<a class="button {style}" href="{href}">{label}</a>'
+def section(title, content):
+    return f'<section class="section"><div class="section-head"><h2>{title}</h2></div>{content}</section>'
+def intro(label,h1,lead):
+    return f'<section class="section"><p class="eyebrow">{label}</p><h1>{h1}</h1><p class="lede">{lead}</p></section>'
+man = ('uomo','Taglio corto con sfumatura e dettaglio rasato')
+woman = ('donna','Acconciatura raccolta con onde e schiariture')
+salon = ('salone','Specchi e postazioni nel salone PK al Globo')
+def tile(asset, title, copy, href, label):
+    return f'<article class="tile">{photo(*asset)}<div class="tile-body"><h3>{title}</h3><p>{copy}</p>{cta(href,label,"clean")}</div></article>'
+def homepage(night=False):
+    if not night:
+        return f"""<section class="motion-hero" aria-labelledby="titolo">
+        <div class="hero-frames"><div class="hero-frame woman">{photo(*woman, early=True)}</div><div class="hero-frame man">{photo(*man, early=True)}</div></div>
+        <div class="hero-shade"></div>
+        <div class="hero-title"><p class="eyebrow">PK Parrucchieri · Il Globo, Lugo</p><h1 id="titolo">Il carattere<br><em>di un taglio.</em></h1>
+        <p class="hero-description">Taglio uomo, taglio donna, colore e acconciature.</p>
+        <div class="hero-actions">{cta()}<a class="explore" href="#percorsi">Esplora i servizi <span aria-hidden="true">↓</span></a></div></div>
+        <div class="hero-caption"><span>Acconciatura</span><span>Taglio uomo</span></div>
+        </section>
+        <section class="motion-section paths" id="percorsi"><div class="motion-heading" data-reveal><p class="eyebrow">I servizi</p><h2>Uomo e Donna.</h2></div>
+        <div class="path-grid">
+          <a class="path" href="uomo.html" data-reveal>{photo(*man)}<div><h3>Uomo</h3><span>Taglio e sfumatura</span></div><b aria-hidden="true">↗</b></a>
+          <a class="path" href="donna.html" data-reveal>{photo(*woman)}<div><h3>Donna</h3><span>Taglio, colore e acconciature</span></div><b aria-hidden="true">↗</b></a>
+        </div></section>
+        <section class="motion-section portfolio" aria-labelledby="portfolio-title">
+          <div class="motion-heading" data-reveal><p class="eyebrow">Foto dal sito PK</p><h2 id="portfolio-title">Da vicino.</h2></div>
+          <div class="portfolio-layout" data-reveal>
+          <div class="portfolio-window" id="foto-lavori">
+            <figure class="portfolio-shot">{photo(*woman)}<figcaption>Acconciatura raccolta con onde</figcaption></figure>
+            <figure class="portfolio-shot">{photo(*man)}<figcaption>Taglio sfumato con dettaglio laterale</figcaption></figure>
+          </div>
+          <div class="portfolio-copy"><h3>Scopri i lavori</h3><p>Scorri le foto del salone o scegli un dettaglio.</p>
+          <div class="photo-controls" aria-label="Seleziona un lavoro"><button type="button" aria-controls="foto-lavori" aria-pressed="true" data-photo="0">Acconciatura</button><button type="button" aria-controls="foto-lavori" aria-pressed="false" data-photo="1">Sfumatura</button></div>
+          {cta('lavori.html','Tutti i lavori','clean')}</div></div>
+        </section>
+        <section class="motion-section visit" data-reveal><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/salone-620.webp"><img src="media/salone-loop.gif" loading="lazy" decoding="async" width="420" height="260" alt="Tre inquadrature degli interni del salone PK"></picture><div><p class="eyebrow">PK Parrucchieri</p><h2>Ci trovi al Globo.</h2><p>Centro Commerciale Globo<br>Via Foro Boario 30, Lugo (RA)</p>{cta('contatti.html','Orari e indicazioni','clean')}</div></section>
+        <a class="back-top" href="#contenuto" aria-label="Torna all’inizio">↑</a><a class="mobile-book" href="appuntamento.html">Richiedi appuntamento</a>
+        """
+    title = 'PK.<br>Il tuo <em>salone.</em>' if night else 'Parrucchieri<br>a <em>Lugo.</em>'
+    asset = salon if night else woman
+    caption = 'Il salone PK al Globo' if night else 'Acconciatura · foto dal sito PK'
+    hero = f'''<div class="hero"><div class="hero-copy"><p class="eyebrow">PK Parrucchieri · Centro Commerciale Globo</p>
+    <h1>{title}</h1><p class="lede">Taglio uomo, taglio donna, colore e acconciature.</p>{cta()}
+    <div class="choices" aria-label="Percorsi del salone"><a href="uomo.html">Uomo</a><a href="donna.html">Donna</a></div></div>
+    <figure class="hero-photo">{photo(*asset, early=True)}<figcaption>{caption}</figcaption></figure></div>'''
+    cards = '<div class="grid">'+tile(man,'Uomo','Dal taglio classico alla sfumatura.','uomo.html','Esplora Uomo')+tile(woman,'Donna','Taglio, colore e acconciature.','donna.html','Esplora Donna')+'</div>'
+    visit = f'<div class="split">{photo(*salon)}<div><p>Centro Commerciale Globo<br>Via Foro Boario 30, Lugo (RA)</p>{cta("contatti.html","Orari e indicazioni","clean")}</div></div>'
+    return hero+section('Uomo e Donna',cards)+section('Al Globo, a Lugo',visit)
+def path_page(key, asset, lead):
+    rows = ''.join(f'<article class="service"><div><h3>{name}</h3><p>{copy}</p></div>{cta("appuntamento.html?servizio="+slug,"Richiedi "+("consulenza" if slug in {"colore","balayage","cheratina"} else "appuntamento"),"clean")}</article>' for slug,name,copy in services[key])
+    return intro('PK Parrucchieri · '+key.title(),pages[key+'.html'][2],lead)+section('I servizi',f'<div class="split">{photo(*asset)}<div>{rows}</div></div>')
+options = ''.join(f'<optgroup label="{key.title()}">'+''.join(f'<option value="{slug}">{name}</option>' for slug,name,_ in items)+'</optgroup>' for key, items in services.items())
+appointment = intro('PK Parrucchieri','Richiedi appuntamento','Scegli servizio, giorno e fascia preferita. Il salone ti ricontatta per confermare.')+f'''
+<section class="section"><form class="form" id="richiesta"><label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option>{options}</select></label>
+<label>Giorno preferito<input type="date" id="giorno" required></label>
+<label>Fascia oraria preferita<select id="fascia" required><option value="">Scegli la fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
+<div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div><p class="note" id="modalita">Simulazione. Il modulo non raccoglie recapiti.</p><button class="button" type="submit">Verifica il riepilogo</button><div id="riepilogo" role="status" tabindex="-1" hidden></div></form>
+<p class="note">Preferisci parlare con noi? <a href="tel:+39054527528">Chiama il salone</a>.</p></section><script src="richiesta.js" defer></script>'''
+contents = {
+ 'index.html':homepage(),
+ 'uomo.html':path_page('uomo',man,'Due parrucchieri seguono il percorso uomo del salone.'),
+ 'donna.html':path_page('donna',woman,'Il team Donna segue tagli, acconciature, colore e trattamenti. Per il balayage puoi simulare una richiesta di consulenza.'),
+ 'lavori.html':intro('Portfolio','I lavori di PK','Una selezione di immagini già pubblicate sul sito del salone.')+section('Taglio e acconciatura','<div class="grid">'+tile(man,'Sfumatura corta','Taglio con dettaglio laterale rasato.','uomo.html','Percorso Uomo')+tile(woman,'Raccolto con onde','Acconciatura con lunghezze mosse.','donna.html','Percorso Donna')+'</div>'),
+ 'salone.html':intro('Centro Commerciale Globo','Il salone al Globo','PK Parrucchieri si trova in Via Foro Boario 30, a Lugo.')+section('Il team',f'<div class="split">{photo(*salon)}<div><h3>Uomo e Donna</h3><p class="lede">Due parrucchieri seguono i tagli uomo. Il team Donna si occupa di taglio, colore e acconciature.</p><div class="choices"><a href="uomo.html">Servizi Uomo</a><a href="donna.html">Servizi Donna</a></div></div></div>')+section('Dentro il salone','<div class="grid">'+photo('salone-2','Area di attesa e reception di PK')+photo('salone-3','Reception e postazioni nel salone')+'</div>'),
+ 'contatti.html':intro('PK Parrucchieri · Lugo','Vieni al Globo','Via Foro Boario 30, 48022 Lugo (RA).')+section('Indirizzo e orari',f'<div class="split"><div><p><strong>Centro Commerciale Globo</strong><br>Via Foro Boario 30, Lugo (RA)</p><p>Lunedì–sabato 09:00–20:00<br>Domenica chiuso</p><p class="note">Orari pubblicati sul sito attuale.</p><p><a href="tel:+39054527528">{phone}</a></p>{cta(maps,"Apri indicazioni","clean")}</div>{photo(*salon)}</div>'),
+ 'appuntamento.html':appointment,
+}
+def layout(filename, body, night=False, concept=False):
+    title,description,_ = pages['index.html' if concept else filename]
+    links = ''.join(f'<a href="{url}"'+(' aria-current="page"' if filename==url else '')+f'>{label}</a>' for url,label in labels.items())
+    concept_bar = '<div class="concept-tag wrap">Direzione B · Intima e fotografica · <a href="index.html">Direzione A</a></div>' if concept else ''
+    return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo.jpg"><link rel="stylesheet" href="stile.css"></head>
+    <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
+    <header class="mast wrap"><a class="brand" href="index.html"><img src="media/logo.jpg" alt="" width="53" height="53"><span>PK Parrucchieri<small>Lugo · Il Globo</small></span></a>
+    <nav aria-label="Menu principale">{links}</nav>{cta(label="Appuntamento")}</header>
+    <main class="wrap" id="contenuto">{body}</main>
+    <footer class="footer wrap"><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>
+    <script src="motion.js" defer></script></body></html>'''
+for filename, body in contents.items():
+    (root/filename).write_text(layout(filename, body))
+(root/'direzione-b.html').write_text(layout('direzione-b.html',homepage(True),True,True))
+
+live_urls={'index.html':'/','uomo.html':'/taglio-uomo/','donna.html':'/servizi-donna/','salone.html':'/salone/','lavori.html':'/lavori/','contatti.html':'/contatti/','appuntamento.html':'/appuntamento/'}
+domain='https://www.pkparrucchieri.com'
+launch=root.parent/'lancio'
+launch.mkdir(exist_ok=True)
+(launch/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{domain}{path}</loc></url>\n' for path in live_urls.values())+'</urlset>\n')
+(launch/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n')
+(launch/'hair-salon.json').write_text(json.dumps({'@context':'https://schema.org','@type':'HairSalon','@id':domain+'/#salone','url':domain+'/','name':'PK Parrucchieri','telephone':'+39054527528','address':{'@type':'PostalAddress','streetAddress':'Via Foro Boario 30','addressLocality':'Lugo','addressRegion':'RA','postalCode':'48022','addressCountry':'IT'}}, ensure_ascii=False,indent=2))
+(launch/'canonical.json').write_text(json.dumps({file:domain+path for file,path in live_urls.items()},indent=2))
