@@ -409,3 +409,80 @@ html:has(.booking-dialog[open]){overflow:hidden}
  .explorer-item p{font-size:.77rem;line-height:1.22}
  .booking-dialog{margin:auto auto 6px;border-radius:24px}
 }
+
+/* Apertura pulita: gerarchia, ritratto e scelte autonome. */
+body:has(.salon-opening) .mast-pk{
+ position:relative;inset:auto;z-index:5;width:min(1240px,100% - 56px);min-height:64px;
+ border:0;background:#100f0e;
+}
+.mast-pk .brand{font-weight:620;letter-spacing:-.02em}
+.mast-pk .brand img{width:37px;height:37px}
+.mast-pk nav{gap:26px}
+.campaign.salon-opening{
+ width:min(1440px,100% - 56px);min-height:auto;display:grid;grid-template-columns:1fr;
+ gap:32px;overflow:visible;background:#100f0e;padding:clamp(35px,5vw,71px) 0 0;
+}
+.campaign.salon-opening::after{content:none}
+.salon-opening .opening-copy{
+ width:min(760px,100%);align-self:auto;margin:auto;padding:0 12px;text-align:center;
+}
+.campaign.salon-opening h1{
+ font-family:system-ui,-apple-system,sans-serif;font-weight:650;font-size:clamp(3rem,6.8vw,7.2rem);
+ line-height:.97;letter-spacing:-.075em;text-wrap:balance;
+}
+.salon-opening .opening-description{max-width:none;margin:14px auto 0;color:#d9cbbd;font-size:clamp(1.02rem,2vw,1.4rem)}
+.salon-opening .campaign-actions{justify-content:center;gap:12px 19px;margin:17px 0 0}
+.salon-opening .campaign-actions .button{padding-inline:26px}
+.salon-opening .campaign-actions>a:not(.button){text-decoration:none;color:#f0d7b6}
+.salon-opening .campaign-actions>a:not(.button):hover{text-decoration:underline}
+.salon-opening .opening-photo{
+ position:relative;inset:auto;z-index:auto;width:min(1220px,100%);margin:0 auto;
+ aspect-ratio:2.16;min-height:0;border-radius:clamp(20px,3vw,42px);overflow:hidden;
+}
+.salon-opening .opening-photo img{object-position:center 36%}
+.salon-opening .opening-photo figcaption{right:12px;bottom:12px;background:#1a110dbd}
+.service-explorer{padding-block:clamp(46px,6.5vw,94px)}
+.explorer-layout{display:block;width:min(1220px,100% - 56px)}
+.explorer-intro{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
+.explorer-intro h2{
+ font:650 clamp(2.4rem,5vw,5.25rem)/1 system-ui,-apple-system,sans-serif;
+ letter-spacing:-.069em;
+}
+.explorer-list{border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.explorer-item{display:block;border:0;padding:0;min-width:0}
+.explorer-item[hidden]{display:none}
+.explorer-card{display:block;height:100%;text-decoration:none;background:#221c18;border:1px solid #5b4837;border-radius:23px;overflow:hidden}
+.explorer-image{overflow:hidden;aspect-ratio:1.04}
+.explorer-item .explorer-image img{width:100%;height:100%;border-radius:0;object-fit:cover;object-position:center 35%;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.explorer-card:hover img,.explorer-card:focus-visible img{transform:scale(1.055)}
+.explorer-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px}
+.explorer-item h3{font:650 clamp(1.06rem,1.8vw,1.52rem)/1.1 system-ui,-apple-system,sans-serif;letter-spacing:-.045em}
+.explorer-item p{margin:5px 0 0;font-size:.81rem}
+.explorer-action{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8c794;color:#251a12}
+@media(max-width:780px){
+ body:has(.salon-opening) .mast-pk{width:calc(100% - 34px);min-height:55px;grid-template-columns:minmax(0,1fr) auto}
+ body:has(.salon-opening) .mast-pk>.button{display:none}
+ .mast-pk .brand img{width:32px;height:32px}.mast-pk .brand{gap:8px;font-size:.91rem}
+ .mobile-navigation summary{width:44px;height:44px;display:grid;align-content:center;justify-items:center;gap:5px;padding:0;border-radius:50%;background:#221c17}
+ .mobile-navigation summary span{width:16px;height:1.5px;background:#f8eadd;border-radius:2px;transition:transform .2s}
+ .mobile-navigation[open] summary span:first-child{transform:translateY(3.2px) rotate(45deg)}
+ .mobile-navigation[open] summary span:last-child{transform:translateY(-3.2px) rotate(-45deg)}
+ .campaign.salon-opening{width:calc(100% - 32px);padding-top:21px;gap:18px}
+ .campaign.salon-opening h1{font-size:clamp(2.5rem,10vw,4.6rem)}
+ .salon-opening .opening-copy{width:100%;padding:0 4px;align-self:auto}
+ .salon-opening .opening-description{margin-top:8px}
+ .salon-opening .campaign-actions{margin-top:10px}
+ .salon-opening .opening-photo{aspect-ratio:1.05;border-radius:22px}
+ .salon-opening .opening-photo img{object-position:center 35%}
+ .service-explorer{padding-block:37px}
+ .explorer-layout{width:calc(100% - 32px)}
+ .explorer-intro{display:block;margin-bottom:14px}
+ .service-filters{margin-top:13px}
+ .service-filters button{min-height:42px}
+ .explorer-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .explorer-card{border-radius:16px}
+ .explorer-caption{padding:9px;min-height:64px;gap:4px}
+ .explorer-action{width:25px;height:25px;font-size:.75rem}
+ .explorer-item p{font-size:.73rem}
+}
+@media(prefers-reduced-motion:reduce){.explorer-image img,.mobile-navigation summary span{transition:none!important}}

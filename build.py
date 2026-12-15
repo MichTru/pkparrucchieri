@@ -39,7 +39,8 @@ salon = ('salone','Specchi e postazioni nel salone PK al Globo')
 def tile(asset, title, copy, href, label):
     return f'<article class="tile">{photo(*asset)}<div class="tile-body"><h3>{title}</h3><p>{copy}</p>{cta(href,label,"clean")}</div></article>'
 def service_choice(category, name, copy, asset, slug):
-    return f'<article class="explorer-item" data-category="{category}">{photo(*asset)}<div><h3>{name}</h3><p>{copy}</p></div>{cta("appuntamento.html?servizio="+slug,"Scegli "+name.lower(),"clean")}</article>'
+    href = f'appuntamento.html?servizio={slug}'
+    return f'<article class="explorer-item" data-category="{category}"><a class="explorer-card" href="{href}" aria-label="Richiedi appuntamento: {name.lower()}"><div class="explorer-image">{photo(*asset)}</div><div class="explorer-caption"><div><h3>{name}</h3><p>{copy}</p></div><span class="explorer-action" aria-hidden="true">↗</span></div></a></article>'
 
 def homepage(night=False):
     if not night:
@@ -47,16 +48,15 @@ def homepage(night=False):
         gallery = ''.join(f'<figure class="portfolio-shot">{photo(*asset)}<figcaption>{caption}</figcaption></figure>' for asset,caption in [(man,'Sfumatura corta'),(woman,'Raccolto con onde'),(('look-b','Raccolto mosso visto di profilo'),'Raccolto mosso'),(('look-c','Chignon con fermaglio'),'Chignon')])
         return f"""<section class="campaign salon-opening" aria-labelledby="titolo">
         <div class="opening-copy">
-          <p class="eyebrow">Centro Commerciale Globo · Lugo</p>
-          <h1 id="titolo">PK<br>Parrucchieri</h1>
-          <p class="opening-description">Taglio uomo e donna, colore e acconciature.</p>
-          <div class="campaign-actions">{cta()}<a href="#percorsi">Esplora i servizi</a></div>
+          <h1 id="titolo">Capelli, a modo tuo.</h1>
+          <p class="opening-description">Taglio, colore e styling a Lugo.</p>
+          <div class="campaign-actions">{cta(label="Prenota")}<a href="#percorsi">Scopri i servizi</a></div>
         </div>
         <figure class="opening-photo"><picture><source media="(max-width:780px)" srcset="media/hero-piega-mobile.webp"><img src="media/hero-piega.webp" srcset="media/hero-piega-mid.webp 1440w, media/hero-piega.webp 2280w" sizes="100vw" width="2280" height="1282" fetchpriority="high" alt="Ritratto di campagna con piega a onde e monogramma PK"></picture><figcaption>Immagine di campagna illustrativa</figcaption></figure>
         </section>
         <section class="reference-services service-explorer" id="percorsi" aria-labelledby="servizi-title">
           <div class="reference-inner explorer-layout">
-            <div class="explorer-intro" data-reveal><h2 id="servizi-title">Scegli il servizio.</h2><p>Esplora tagli, colore e acconciature.</p>
+            <div class="explorer-intro" data-reveal><h2 id="servizi-title">Scegli il servizio.</h2>
               <div class="service-filters" aria-label="Filtra servizi" hidden>
                 <button type="button" aria-pressed="true" data-filter="all">Tutti</button>
                 <button type="button" aria-pressed="false" data-filter="uomo">Uomo</button>
@@ -135,7 +135,7 @@ def layout(filename, body, night=False, concept=False):
     <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo.jpg"><link rel="stylesheet" href="stile.css"></head>
     <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
     <header class="mast mast-pk wrap"><a class="brand" href="index.html"><img src="media/logo.jpg" alt="" width="52" height="52"><span>PK Parrucchieri</span></a>
-    <nav aria-label="Menu principale">{links}</nav><details class="mobile-navigation"><summary>Menu</summary><nav aria-label="Menu mobile">{links}<a href="contatti.html">Contatti</a></nav></details>{cta(label="Appuntamento")}</header>
+    <nav aria-label="Menu principale">{links}</nav><details class="mobile-navigation"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu mobile">{links}<a href="contatti.html">Contatti</a></nav></details>{cta(label="Appuntamento")}</header>
     <main class="wrap" id="contenuto">{body}</main>
     <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone">{links}<a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>
     {booking_dialog if filename != 'appuntamento.html' else ''}
