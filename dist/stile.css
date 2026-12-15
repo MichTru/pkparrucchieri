@@ -728,3 +728,13 @@ body:has(.salon-opening) .mast-pk,.campaign.salon-opening,.reference-services,.r
  .salon-opening .opening-cutout::before{top:clamp(55px,15vw,80px)}
  .salon-opening .opening-cutout img{object-fit:contain}
 }
+
+/* Monogramma PK dietro il ritratto. */
+.salon-opening .opening-cutout .hero-watermark{
+ position:absolute;z-index:0;inset:auto;left:8%;top:12%;width:43%;height:auto;
+ aspect-ratio:1;object-fit:contain;opacity:.27;filter:none;animation:none;pointer-events:none;
+}
+.salon-opening .opening-cutout .hero-cutout-image{z-index:1}
+@media(max-width:780px),(hover:none) and (pointer:coarse) and (max-width:1024px){
+ .salon-opening .opening-cutout .hero-watermark{left:1%;top:8%;width:63%;opacity:.31}
+}
