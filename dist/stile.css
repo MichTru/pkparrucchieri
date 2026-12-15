@@ -609,3 +609,23 @@ body:has(.salon-opening) .mast-pk,.campaign.salon-opening,.reference-services,.r
 .review-badge-score span,.review-badge-source{color:var(--dim);font-weight:450}
 .review-badge-arrow{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.review-badge{transition:none}}
+
+.mast-pk .brand>.brand-mark-exact{
+ width:45px;height:40px;object-fit:contain;
+ filter:invert(1) sepia(1) saturate(1.45) brightness(.92);
+ mix-blend-mode:screen;
+}
+.explorer-caption{display:flex;flex-direction:column;align-items:flex-start;justify-content:initial;min-height:145px}
+.explorer-caption p{margin:0;color:var(--dim);line-height:1.4}
+.explorer-select{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:auto;text-decoration:none;color:var(--gold);font-size:.87rem;font-weight:650}
+.explorer-select:hover{text-decoration:underline}
+.booking-slots{margin:8px 0 2px}
+.booking-slot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0}
+.booking-slot-grid button{border:1px solid #d6ae6e55;background:#ffffff0b;color:var(--ink);border-radius:11px;min-height:44px;font-variant-numeric:tabular-nums;padding:5px 3px}
+.booking-slot-grid [aria-pressed=true]{background:var(--gold);color:var(--pk-gold-ink);border-color:#f6dbac}
+.booking-slot-status:empty{display:none}
+@media(max-width:780px){
+ .mast-pk .brand>.brand-mark-exact{width:37px;height:34px}
+ .explorer-caption{min-height:126px}
+ .explorer-caption p{font-size:.75rem}
+}

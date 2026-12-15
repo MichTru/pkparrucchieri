@@ -10,6 +10,13 @@ function initBookingForm(form, query = '', allowLive = true) {
   const back = form.querySelector('.booking-back');
   const steps = form.querySelector('.booking-steps');
   const panels = [...form.querySelectorAll('[data-booking-stage]')];
+  const slotPanel = form.querySelector('.booking-slots');
+  const slotGrid = form.querySelector('.booking-slot-grid');
+  const slotStatus = form.querySelector('.booking-slot-status');
+  const bookingTimes = ['09:00','10:00','11:30','14:00','15:30','17:00','18:00'];
+  const storageKey = 'pk-demo-bookings-v1';
+  const fallbackBookings = new Set();
+  let selectedSlot = '';
   const suggestedDays = form.querySelector('.booking-dates');
   const romeDate = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Rome' });
   const longDate = new Intl.DateTimeFormat('it-IT', { dateStyle:'full', timeZone:'Europe/Rome' });
@@ -44,16 +51,63 @@ function initBookingForm(form, query = '', allowLive = true) {
     }
     suggestedDays.replaceChildren(...buttons);
     validateDate();
+    renderSlots();
   }
   function validateDate() {
     date.setCustomValidity(date.value && calendarDay(date.value).getUTCDay() === 0
       ? 'Il salone è chiuso di domenica. Scegli un altro giorno.' : '');
     [...suggestedDays.children].forEach(button => button.setAttribute('aria-pressed', String(button.value === date.value)));
   }
+  function slotKey(value) {
+    return date.value + 'T' + value;
+  }
+  function bookings() {
+    try {
+      return new Set([...fallbackBookings,...JSON.parse(localStorage.getItem(storageKey) || '[]')]);
+    } catch { return fallbackBookings; }
+  }
+  function renderSlots() {
+    if (live) return;
+    const valid = date.value && date.checkValidity();
+    const used = bookings();
+    if (selectedSlot && (!valid || used.has(slotKey(selectedSlot)))) selectedSlot = '';
+    slotGrid.replaceChildren();
+    slotStatus.textContent = valid ? '' : 'Scegli un giorno per vedere gli orari.';
+    const currentTime = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+    const available = valid ? bookingTimes.filter(value => !used.has(slotKey(value)) && (date.value !== date.min || value > currentTime)) : [];
+    if (!available.includes(selectedSlot)) selectedSlot = '';
+    if (valid && !available.length) slotStatus.textContent = 'Tutti gli orari di prova sono occupati. Scegli un altro giorno.';
+    for (const value of available) {
+      const button = form.ownerDocument.createElement('button');
+      button.type = 'button';
+      button.textContent = value;
+      button.setAttribute('aria-pressed',String(selectedSlot === value));
+      button.addEventListener('click',() => {
+        selectedSlot = value;
+        slotStatus.textContent = '';
+        for (const item of slotGrid.children) item.setAttribute('aria-pressed',String(item === button));
+      });
+      slotGrid.append(button);
+    }
+  }
+  function reserveDemoSlot() {
+    const key = slotKey(selectedSlot);
+    if (!selectedSlot || bookings().has(key)) {
+      showStep(1,true);
+      renderSlots();
+      slotStatus.textContent = 'Questo orario di prova è appena diventato indisponibile. Scegline un altro.';
+      return false;
+    }
+    const updated = bookings();
+    updated.add(key);
+    fallbackBookings.add(key);
+    try { localStorage.setItem(storageKey,JSON.stringify([...updated].sort().slice(-200))); } catch {}
+    return true;
+  }
   function refreshButton() {
     send.disabled = sending || completed;
     send.textContent = sending ? 'Invio in corso…' : completed ? (live ? 'Richiesta ricevuta' : 'Prova completata')
-      : step < 2 ? (step === 0 ? 'Continua' : 'Vai al riepilogo') : live ? 'Invia richiesta' : 'Simula la richiesta';
+      : step < 2 ? (step === 0 ? 'Continua' : 'Vai al riepilogo') : live ? 'Invia richiesta' : 'Conferma la prova';
     back.disabled = sending;
   }
   function showStep(next, focus = false) {
@@ -77,6 +131,7 @@ function initBookingForm(form, query = '', allowLive = true) {
       date.value = '';
       time.value = '';
       phone.value = '';
+      selectedSlot = '';
       completed = false;
     }
     updateDates();
@@ -88,7 +143,7 @@ function initBookingForm(form, query = '', allowLive = true) {
     summary.focus();
   }
   function showReview() {
-    const values = {service:service.selectedOptions[0].text, date:longDate.format(calendarDay(date.value)), time:time.value, phone:phone.value};
+    const values = {service:service.selectedOptions[0].text, date:longDate.format(calendarDay(date.value)), time:live ? time.value : selectedSlot, phone:phone.value};
     for (const [key,value] of Object.entries(values)) form.querySelector('[data-review="'+key+'"]').textContent = value;
     form.querySelector('[data-review-contact]').hidden = !live;
     showStep(2,true);
@@ -96,12 +151,16 @@ function initBookingForm(form, query = '', allowLive = true) {
 
   form.noValidate = true;
   steps.hidden = false;
+  slotPanel.hidden = false;
+  time.closest('label').hidden = true;
   suggestedDays.hidden = false;
   prepare(query);
   if (allowLive && location.protocol !== 'file:') {
     fetch('api/modalita', { cache:'no-store' }).then(response => response.ok ? response.json() : null).then(settings => {
       if (!settings?.live || !form.isConnected) return;
       live = true;
+      slotPanel.hidden = true;
+      time.closest('label').hidden = false;
       contact.hidden = false;
       phone.required = true;
       mode.textContent = 'Giorno e fascia sono preferenze. Il salone ti richiama per confermare.';
@@ -110,7 +169,12 @@ function initBookingForm(form, query = '', allowLive = true) {
     }).catch(() => {});
   }
 
-  date.addEventListener('input',validateDate);
+  date.addEventListener('input',() => {
+    selectedSlot = '';
+    validateDate();
+    renderSlots();
+  });
+  window.addEventListener('storage',event => { if (form.isConnected && event.key === storageKey && step === 1) renderSlots(); });
   back.addEventListener('click', () => {
     completed = false;
     showStep(step - 1,true);
@@ -124,13 +188,21 @@ function initBookingForm(form, query = '', allowLive = true) {
     }
     validateDate();
     if (step === 1) {
-      if (date.reportValidity() && time.reportValidity() && (!live || phone.reportValidity())) showReview();
+      if (!date.reportValidity()) return;
+      if (live && (!time.reportValidity() || !phone.reportValidity())) return;
+      if (!live && !selectedSlot) {
+        slotStatus.textContent = 'Scegli un orario per continuare.';
+        slotGrid.querySelector('button')?.focus();
+        return;
+      }
+      showReview();
       return;
     }
     if (!live) {
+      if (!reserveDemoSlot()) return;
       completed = true;
       refreshButton();
-      showMessage('Simulazione completata. Nessuna richiesta inviata.');
+      showMessage('Appuntamento di prova confermato alle '+selectedSlot+'. Nessuna richiesta inviata al salone.');
       return;
     }
 

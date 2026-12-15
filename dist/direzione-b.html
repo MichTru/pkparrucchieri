@@ -1,7 +1,7 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow"><meta name="description" content="Taglio uomo e donna, colore e acconciature al Centro Commerciale Globo di Lugo."><title>Parrucchiere a Lugo, al Globo | PK Parrucchieri</title><link rel="icon" href="media/logo-pk-oro.webp"><link rel="stylesheet" href="stile.css"></head>
     <body class="night"><a class="skip" href="#contenuto">Vai al contenuto</a><div class="concept-tag wrap">Direzione B · Intima e fotografica · <a href="index.html">Direzione A</a></div>
-    <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><img class="brand-mark" src="media/logo-pk-oro.webp" alt="" width="45" height="45"><span class="brand-label">PK Parrucchieri</span></a>
+    <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><img class="brand-mark brand-mark-exact" src="media/logo-pk-esatto.webp" alt="" width="45" height="45"><span class="brand-label">PK Parrucchieri</span></a>
     <nav aria-label="Menu principale"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a></nav><details class="mobile-navigation"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu mobile"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a><a href="contatti.html">Contatti</a></nav></details><a class="button " href="appuntamento.html">Appuntamento</a></header>
     <main class="wrap" id="contenuto"><div class="hero"><div class="hero-copy"><p class="eyebrow">PK Parrucchieri · Centro Commerciale Globo</p>
     <h1>PK.<br>Il tuo <em>salone.</em></h1><p class="lede">Taglio uomo, taglio donna, colore e acconciature.</p><a class="button " href="appuntamento.html">Richiedi appuntamento</a>
@@ -10,7 +10,7 @@
     <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a><a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">+39 0545 27528</a></span></footer>
     <dialog class="booking-dialog" aria-labelledby="booking-title"><div class="booking-heading"><h2 id="booking-title">Richiedi appuntamento</h2><button class="booking-close" type="button" aria-label="Chiudi appuntamento">×</button></div>
 <form class="form booking-form" id="richiesta">
-  <ol class="booking-steps" aria-label="Passaggi della richiesta" hidden><li aria-current="step">Servizio</li><li>Quando</li><li>Riepilogo</li></ol>
+  <ol class="booking-steps" aria-label="Passaggi della richiesta" hidden><li aria-current="step">Servizio</li><li>Data e ora</li><li>Riepilogo</li></ol>
   <div data-booking-stage="0">
     <h3 class="booking-stage-title" tabindex="-1">Che servizio desideri?</h3>
     <label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option><optgroup label="Uomo"><option value="taglio-uomo">Taglio uomo</option></optgroup><optgroup label="Donna"><option value="taglio-donna">Taglio donna</option><option value="acconciatura">Acconciatura</option><option value="colore">Colore</option><option value="balayage">Balayage</option><option value="cheratina">Cheratina</option></optgroup></select></label>
@@ -22,11 +22,16 @@
       <label>Giorno preferito<input type="date" id="giorno" required></label>
       <label>Fascia oraria<select id="fascia" required><option value="">Scegli una fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
     </div>
+    <div class="booking-slots" hidden>
+      <p class="note">Orari dimostrativi</p>
+      <div class="booking-slot-grid" aria-label="Orari disponibili"></div>
+      <p class="booking-slot-status note" role="status"></p>
+    </div>
     <div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div>
   </div>
   <div data-booking-stage="2" hidden>
     <h3 class="booking-stage-title" tabindex="-1">Controlla la richiesta.</h3>
-    <dl class="booking-review"><div><dt>Servizio</dt><dd data-review="service"></dd></div><div><dt>Giorno preferito</dt><dd data-review="date"></dd></div><div><dt>Fascia</dt><dd data-review="time"></dd></div><div data-review-contact hidden><dt>Telefono</dt><dd data-review="phone"></dd></div></dl>
+    <dl class="booking-review"><div><dt>Servizio</dt><dd data-review="service"></dd></div><div><dt>Giorno preferito</dt><dd data-review="date"></dd></div><div><dt>Orario</dt><dd data-review="time"></dd></div><div data-review-contact hidden><dt>Telefono</dt><dd data-review="phone"></dd></div></dl>
   </div>
   <p class="note" id="modalita">Modalità demo. Puoi provare il modulo senza inviare dati.</p>
   <div class="booking-controls"><button class="button clean booking-back" type="button" hidden>Indietro</button><button class="button" type="submit">Verifica il riepilogo</button></div>

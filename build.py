@@ -48,7 +48,8 @@ def profile_icon(profile):
 
 def service_choice(category, name, copy, asset, slug):
     href = f'appuntamento.html?servizio={slug}'
-    return f'<article class="explorer-item" data-category="{category}"><a class="explorer-card" href="{href}" aria-label="Richiedi appuntamento: {name.lower()}"><div class="explorer-image">{photo(*asset)}</div><div class="explorer-caption"><div><h3>{name}</h3><p>{copy}</p></div><span class="explorer-action" aria-hidden="true">↗</span></div></a></article>'
+    return f'<article class="explorer-item" data-category="{category}"><div class="explorer-card"><div class="explorer-image">{photo(*asset)}</div><div class="explorer-caption"><h3>{name}</h3><p>{copy}</p><a class="explorer-select" href="{href}" aria-label="Scegli {name.lower()}">Scegli<span aria-hidden="true"> ↗</span></a></div></div></article>'
+
 
 def homepage(night=False):
     if not night:
@@ -72,10 +73,10 @@ def homepage(night=False):
               </div>
             </div>
             <div class="explorer-list">
-              {service_choice('uomo','Taglio uomo','Taglio e sfumatura',man,'taglio-uomo')}
-              {service_choice('donna','Taglio donna','Taglio e forma',woman,'taglio-donna')}
-              {service_choice('donna','Colore e balayage','Richiedi una consulenza',featured,'balayage')}
-              {service_choice('donna','Acconciature','Styling e raccolti',('look-b','Raccolto mosso visto di profilo'),'acconciatura')}
+              {service_choice('uomo','Taglio uomo','Per rinfrescare il taglio o definire la sfumatura.',man,'taglio-uomo')}
+              {service_choice('donna','Taglio donna','Per cambiare lunghezza o dare forma ai capelli.',woman,'taglio-donna')}
+              {service_choice('donna','Colore e balayage','Per ritoccare il colore o valutare una schiaritura.',featured,'balayage')}
+              {service_choice('donna','Acconciature','Per un raccolto o uno styling da occasione.',('look-b','Raccolto mosso visto di profilo'),'acconciatura')}
             </div>
           </div>
         </section>
@@ -114,7 +115,7 @@ def path_page(key, asset, lead):
 options = ''.join(f'<optgroup label="{key.title()}">'+''.join(f'<option value="{slug}">{name}</option>' for slug,name,_ in items)+'</optgroup>' for key, items in services.items())
 booking_form = f"""
 <form class="form booking-form" id="richiesta">
-  <ol class="booking-steps" aria-label="Passaggi della richiesta" hidden><li aria-current="step">Servizio</li><li>Quando</li><li>Riepilogo</li></ol>
+  <ol class="booking-steps" aria-label="Passaggi della richiesta" hidden><li aria-current="step">Servizio</li><li>Data e ora</li><li>Riepilogo</li></ol>
   <div data-booking-stage="0">
     <h3 class="booking-stage-title" tabindex="-1">Che servizio desideri?</h3>
     <label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option>{options}</select></label>
@@ -126,11 +127,16 @@ booking_form = f"""
       <label>Giorno preferito<input type="date" id="giorno" required></label>
       <label>Fascia oraria<select id="fascia" required><option value="">Scegli una fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
     </div>
+    <div class="booking-slots" hidden>
+      <p class="note">Orari dimostrativi</p>
+      <div class="booking-slot-grid" aria-label="Orari disponibili"></div>
+      <p class="booking-slot-status note" role="status"></p>
+    </div>
     <div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div>
   </div>
   <div data-booking-stage="2" hidden>
     <h3 class="booking-stage-title" tabindex="-1">Controlla la richiesta.</h3>
-    <dl class="booking-review"><div><dt>Servizio</dt><dd data-review="service"></dd></div><div><dt>Giorno preferito</dt><dd data-review="date"></dd></div><div><dt>Fascia</dt><dd data-review="time"></dd></div><div data-review-contact hidden><dt>Telefono</dt><dd data-review="phone"></dd></div></dl>
+    <dl class="booking-review"><div><dt>Servizio</dt><dd data-review="service"></dd></div><div><dt>Giorno preferito</dt><dd data-review="date"></dd></div><div><dt>Orario</dt><dd data-review="time"></dd></div><div data-review-contact hidden><dt>Telefono</dt><dd data-review="phone"></dd></div></dl>
   </div>
   <p class="note" id="modalita">Modalità demo. Puoi provare il modulo senza inviare dati.</p>
   <div class="booking-controls"><button class="button clean booking-back" type="button" hidden>Indietro</button><button class="button" type="submit">Verifica il riepilogo</button></div>
@@ -158,7 +164,7 @@ def layout(filename, body, night=False, concept=False):
     return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo-pk-oro.webp"><link rel="stylesheet" href="stile.css"></head>
     <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
-    <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><img class="brand-mark" src="media/logo-pk-oro.webp" alt="" width="45" height="45"><span class="brand-label">PK Parrucchieri</span></a>
+    <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><img class="brand-mark brand-mark-exact" src="media/logo-pk-esatto.webp" alt="" width="45" height="45"><span class="brand-label">PK Parrucchieri</span></a>
     <nav aria-label="Menu principale">{links}</nav><details class="mobile-navigation"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu mobile">{links}<a href="contatti.html">Contatti</a></nav></details>{cta(label="Appuntamento")}</header>
     <main class="wrap" id="contenuto">{body}</main>
     <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone">{links}<a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>
