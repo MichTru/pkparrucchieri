@@ -1,11 +1,11 @@
-const form = document.querySelector('#richiesta');
-const service = document.querySelector('#servizio');
-const date = document.querySelector('#giorno');
-const time = document.querySelector('#fascia');
-const summary = document.querySelector('#riepilogo');
-const contact = document.querySelector('#dati-contatto');
-const phone = document.querySelector('#telefono');
-const mode = document.querySelector('#modalita');
+function initBookingForm(form, query = '', allowLive = true) {
+const service = form.querySelector('#servizio');
+const date = form.querySelector('#giorno');
+const time = form.querySelector('#fascia');
+const summary = form.querySelector('#riepilogo');
+const contact = form.querySelector('#dati-contatto');
+const phone = form.querySelector('#telefono');
+const mode = form.querySelector('#modalita');
 const send = form.querySelector('button');
 const now = new Date();
 const retryIds = new Map();
@@ -13,10 +13,16 @@ let live = false;
 let sending = false;
 date.min = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(now);
 date.max = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date(+now+120*86400000));
-const preselected = new URLSearchParams(location.search).get('servizio');
-if (Array.from(service.options).some(option => option.value === preselected)) service.value = preselected;
+function prepare(query) {
+  const preferred = new URLSearchParams(query).get('servizio');
+  if (Array.from(service.options).some(option => option.value === preferred)) {
+    service.value = preferred;
+  }
+  summary.hidden = true;
+}
+prepare(query);
 
-if (location.protocol !== 'file:' && !location.pathname.endsWith('anteprima-offline.html')) {
+if (allowLive && location.protocol !== 'file:') {
   fetch('api/modalita', { cache:'no-store' }).then(response => response.ok ? response.json() : null).then(settings => {
     if (!settings?.live || !form.isConnected) return;
     live = true;
@@ -47,7 +53,7 @@ form.addEventListener('submit', async event => {
     showMessage(details+'. Simulazione completata. Nessuna richiesta inviata.');
     return;
   }
-  const fields = {servizio:service.value,giorno:date.value,fascia:time.value,telefono:phone.value,sito:document.querySelector('#sito').value};
+  const fields = {servizio:service.value,giorno:date.value,fascia:time.value,telefono:phone.value,sito:form.querySelector('#sito').value};
   const key = JSON.stringify(fields);
   if (!retryIds.has(key)) retryIds.set(key,crypto.randomUUID());
   sending = true;
@@ -71,3 +77,27 @@ form.addEventListener('submit', async event => {
     send.textContent = 'Invia richiesta';
   }
 });
+
+return prepare;
+}
+
+function activateBooking(root = document, query = location.search, allowLive = true) {
+  const form = root.querySelector('#richiesta');
+  if (!form) return;
+  const dialog = root.querySelector('.booking-dialog');
+  const prepare = initBookingForm(form, query, allowLive);
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  let trigger;
+  dialog.querySelector('.booking-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => trigger?.focus({preventScroll:true}));
+  // Capture before the offline router takes the fallback link.
+  root.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="appuntamento.html"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) return;
+    event.preventDefault();
+    trigger = link;
+    prepare(new URL(link.href).search);
+    dialog.showModal();
+  }, true);
+}
+activateBooking();

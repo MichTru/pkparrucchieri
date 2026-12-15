@@ -47,6 +47,22 @@ function activateMotion(root = document) {
     });
     stickyObserver.observe(primary);
   }
+  const filters = root.querySelector('.service-filters');
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-filter]');
+      if (!button) return;
+      const selected = button.dataset.filter;
+      filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      root.querySelectorAll('[data-category]').forEach(item => {
+        item.hidden = selected !== 'all' && item.dataset.category !== selected;
+      });
+    });
+  }
+  root.querySelector('.mobile-navigation')?.addEventListener('click', event => {
+    if (event.target.closest('a')) event.currentTarget.open = false;
+  });
   const rail = root.querySelector('.portfolio-window');
   if (!rail) return;
   const buttons = [...root.querySelectorAll('[data-photo]')];

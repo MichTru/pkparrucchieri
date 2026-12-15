@@ -2,7 +2,7 @@
     <meta name="robots" content="noindex,nofollow"><meta name="description" content="Taglio uomo e donna, colore e acconciature al Centro Commerciale Globo di Lugo."><title>Parrucchiere a Lugo, al Globo | PK Parrucchieri</title><link rel="icon" href="media/logo.jpg"><link rel="stylesheet" href="stile.css"></head>
     <body class=""><a class="skip" href="#contenuto">Vai al contenuto</a>
     <header class="mast mast-pk wrap"><a class="brand" href="index.html"><img src="media/logo.jpg" alt="" width="52" height="52"><span>PK Parrucchieri</span></a>
-    <nav aria-label="Menu principale"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a></nav><a class="button " href="appuntamento.html">Appuntamento</a></header>
+    <nav aria-label="Menu principale"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a></nav><details class="mobile-navigation"><summary>Menu</summary><nav aria-label="Menu mobile"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a><a href="contatti.html">Contatti</a></nav></details><a class="button " href="appuntamento.html">Appuntamento</a></header>
     <main class="wrap" id="contenuto"><section class="campaign salon-opening" aria-labelledby="titolo">
         <div class="opening-copy">
           <p class="eyebrow">Centro Commerciale Globo · Lugo</p>
@@ -10,15 +10,22 @@
           <p class="opening-description">Taglio uomo e donna, colore e acconciature.</p>
           <div class="campaign-actions"><a class="button " href="appuntamento.html">Richiedi appuntamento</a><a href="#percorsi">Esplora i servizi</a></div>
         </div>
-        <figure class="opening-photo"><picture><source media="(max-width:780px)" srcset="media/hero-cinema-mobile.webp"><img src="media/hero-cinema.webp" srcset="media/hero-cinema-mid.webp 1440w, media/hero-cinema.webp 2560w" sizes="100vw" width="2560" height="1440" fetchpriority="high" alt="Atmosfera del concept PK con poltrone e specchi illuminati da luce calda"></picture><figcaption>Immagine di campagna illustrativa</figcaption></figure>
+        <figure class="opening-photo"><picture><source media="(max-width:780px)" srcset="media/hero-piega-mobile.webp"><img src="media/hero-piega.webp" srcset="media/hero-piega-mid.webp 1440w, media/hero-piega.webp 2280w" sizes="100vw" width="2280" height="1282" fetchpriority="high" alt="Ritratto di campagna con piega a onde e monogramma PK"></picture><figcaption>Immagine di campagna illustrativa</figcaption></figure>
         </section>
-        <section class="reference-services" id="percorsi" aria-labelledby="servizi-title">
-          <div class="reference-inner">
-            <div class="reference-heading" data-reveal><h2 id="servizi-title">I servizi</h2><a href="donna.html">Tutti i servizi donna</a></div>
-            <div class="reference-cards">
-              <a class="reference-card" href="uomo.html" data-reveal><img src="media/uomo-620.webp" srcset="media/uomo-620.webp 620w, media/uomo-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Taglio corto con sfumatura e dettaglio rasato" loading="lazy" decoding="async"><div><h3>Taglio uomo</h3><span>Taglio e sfumatura</span></div><b aria-hidden="true">↗</b></a>
-              <a class="reference-card" href="donna.html#servizio-colore" data-reveal><img src="media/look-a-620.webp" srcset="media/look-a-620.webp 620w, media/look-a-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura su capelli castani con riflessi" loading="lazy" decoding="async"><div><h3>Colore</h3><span>Colore e balayage</span></div><b aria-hidden="true">↗</b></a>
-              <a class="reference-card" href="donna.html#servizio-acconciatura" data-reveal><img src="media/donna-620.webp" srcset="media/donna-620.webp 620w, media/donna-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura raccolta con onde e schiariture" loading="lazy" decoding="async"><div><h3>Styling</h3><span>Taglio donna e acconciature</span></div><b aria-hidden="true">↗</b></a>
+        <section class="reference-services service-explorer" id="percorsi" aria-labelledby="servizi-title">
+          <div class="reference-inner explorer-layout">
+            <div class="explorer-intro" data-reveal><h2 id="servizi-title">Scegli il servizio.</h2><p>Esplora tagli, colore e acconciature.</p>
+              <div class="service-filters" aria-label="Filtra servizi" hidden>
+                <button type="button" aria-pressed="true" data-filter="all">Tutti</button>
+                <button type="button" aria-pressed="false" data-filter="uomo">Uomo</button>
+                <button type="button" aria-pressed="false" data-filter="donna">Donna</button>
+              </div>
+            </div>
+            <div class="explorer-list">
+              <article class="explorer-item" data-category="uomo"><img src="media/uomo-620.webp" srcset="media/uomo-620.webp 620w, media/uomo-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Taglio corto con sfumatura e dettaglio rasato" loading="lazy" decoding="async"><div><h3>Taglio uomo</h3><p>Taglio e sfumatura</p></div><a class="button clean" href="appuntamento.html?servizio=taglio-uomo">Scegli taglio uomo</a></article>
+              <article class="explorer-item" data-category="donna"><img src="media/donna-620.webp" srcset="media/donna-620.webp 620w, media/donna-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura raccolta con onde e schiariture" loading="lazy" decoding="async"><div><h3>Taglio donna</h3><p>Taglio e forma</p></div><a class="button clean" href="appuntamento.html?servizio=taglio-donna">Scegli taglio donna</a></article>
+              <article class="explorer-item" data-category="donna"><img src="media/look-a-620.webp" srcset="media/look-a-620.webp 620w, media/look-a-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Acconciatura su capelli castani con riflessi" loading="lazy" decoding="async"><div><h3>Colore e balayage</h3><p>Richiedi una consulenza</p></div><a class="button clean" href="appuntamento.html?servizio=balayage">Scegli colore e balayage</a></article>
+              <article class="explorer-item" data-category="donna"><img src="media/look-b-620.webp" srcset="media/look-b-620.webp 620w, media/look-b-1240.webp 1240w" sizes="(max-width:780px) 100vw, 52vw" alt="Raccolto mosso visto di profilo" loading="lazy" decoding="async"><div><h3>Acconciature</h3><p>Styling e raccolti</p></div><a class="button clean" href="appuntamento.html?servizio=acconciatura">Scegli acconciature</a></article>
             </div>
           </div>
         </section>
@@ -40,4 +47,14 @@
         <a class="back-top" href="#contenuto" aria-label="Torna all’inizio">↑</a><a class="mobile-book" href="appuntamento.html">Richiedi appuntamento</a>
         </main>
     <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone"><a href="index.html#percorsi">Servizi</a><a href="lavori.html">Lavori</a><a href="salone.html">Salone</a><a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">+39 0545 27528</a></span></footer>
-    <script src="motion.js" defer></script></body></html>
+    <dialog class="booking-dialog" aria-labelledby="booking-title"><div class="booking-heading"><h2 id="booking-title">Richiedi appuntamento</h2><button class="booking-close" type="button" aria-label="Chiudi appuntamento">×</button></div>
+<form class="form booking-form" id="richiesta">
+<label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option><optgroup label="Uomo"><option value="taglio-uomo">Taglio uomo</option></optgroup><optgroup label="Donna"><option value="taglio-donna">Taglio donna</option><option value="acconciatura">Acconciatura</option><option value="colore">Colore</option><option value="balayage">Balayage</option><option value="cheratina">Cheratina</option></optgroup></select></label>
+<div class="booking-when">
+  <label>Giorno preferito<input type="date" id="giorno" required></label>
+  <label>Fascia oraria<select id="fascia" required><option value="">Scegli una fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
+</div>
+<div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div>
+<p class="note" id="modalita">Modalità demo. Puoi provare il modulo senza inviare dati.</p>
+<button class="button" type="submit">Verifica il riepilogo</button><div id="riepilogo" role="status" tabindex="-1" hidden></div></form><p class="note booking-help">Preferisci parlare con noi? <a href="tel:+39054527528">Chiama il salone</a>.</p></dialog>
+    <script src="richiesta.js" defer></script><script src="motion.js" defer></script></body></html>

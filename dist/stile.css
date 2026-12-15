@@ -351,3 +351,61 @@ input,select{border-radius:12px}
  .reviews-rating{border-left:0;border-top:1px solid #b29a7a;padding:14px 0 0}
  .reference-card{border-radius:13px}
 }
+
+/* Un percorso coerente dal servizio alla richiesta. */
+.salon-opening .opening-copy{align-self:end;padding-bottom:clamp(68px,10svh,124px)}
+.salon-opening .opening-photo img{object-position:center 25%}
+.campaign.salon-opening::after{background:linear-gradient(0deg,#15100be8,transparent 58%),linear-gradient(180deg,#100b08ae,transparent 20%)}
+.campaign.salon-opening h1{font-size:clamp(3.2rem,6.1vw,6.2rem)}
+.reference-services,.reference-gallery,.reviews-wrap{background:#12100e;color:#f8ede0}
+.explorer-layout{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:clamp(24px,6vw,88px);align-items:start}
+.service-explorer{padding-block:clamp(38px,7vw,100px)}
+.explorer-intro h2,.reference-gallery h2,.reference-visit h2{font-family:var(--serif);font-weight:400;text-transform:none;font-size:clamp(3.25rem,6.1vw,6.5rem);letter-spacing:-.07em}
+.explorer-intro p{color:#d9c7b4;margin:13px 0 20px}
+.service-filters{display:flex;flex-wrap:wrap;gap:7px}.service-filters[hidden]{display:none}
+.service-filters button{border:1px solid #9a8064;border-radius:999px;background:transparent;color:#f8ecdf;min-height:44px;padding:7px 15px}
+.service-filters [aria-pressed=true]{background:#e8c794;color:#251a12;border-color:#e8c794}
+.explorer-list{border-top:1px solid #654f3b}
+.explorer-item{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid #654f3b}
+.explorer-item[hidden]{display:none}
+.explorer-item img{width:74px;height:76px;object-fit:cover;border-radius:13px}
+.explorer-item h3{font-size:clamp(1.63rem,2.4vw,2.55rem);letter-spacing:-.045em}
+.explorer-item p{margin:4px 0 0;color:#d4beaa;font-size:.88rem}
+.explorer-item .button{color:#f8ecdf;justify-self:start}
+.reference-gallery-layout{border-top-color:#654f3b}
+.reference-gallery .photo-controls button{color:#f7ecdf}
+.reference-gallery .photo-controls [aria-pressed=true]{color:#251a12}
+.mobile-navigation{display:none}
+.booking-dialog{color:#f8ede0;background:#201812;border:1px solid #8e6d4a;border-radius:26px;padding:clamp(16px,4vw,30px);width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 26px);overflow:auto}
+.booking-dialog::backdrop{background:#100906b8}
+html:has(.booking-dialog[open]){overflow:hidden}
+.booking-heading{display:flex;align-items:start;justify-content:space-between;gap:11px;margin-bottom:16px}
+.booking-heading h2{font-size:clamp(2rem,5vw,3rem)}
+.booking-close{display:grid;place-items:center;flex:none;width:44px;height:44px;background:transparent;color:inherit;border:1px solid #947659;border-radius:50%;font-size:1.55rem}
+.booking-dialog .form{padding:0;background:transparent}
+.booking-form .button{margin-top:5px}
+.booking-help{margin:15px 0 0}
+.booking-when{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.booking-when label{min-width:0}
+.booking-form input,.booking-form select{font-size:1rem}
+@media(max-width:780px){
+ .mast.mast-pk{grid-template-columns:minmax(0,1fr) auto auto}
+ .mast-pk>.button{padding-inline:7px}
+ .mast-pk .brand{gap:6px;line-height:1.15}
+ .mobile-navigation{display:block;position:relative}
+ .mobile-navigation summary{cursor:pointer;list-style:none;padding:9px 4px;font-size:.83rem}
+ .mobile-navigation summary::-webkit-details-marker{display:none}
+ .mast-pk .mobile-navigation nav{position:absolute;z-index:10;right:0;top:calc(100% + 6px);display:grid;gap:0;min-width:140px;padding:5px;background:#231912;border:1px solid #8e6d4a;border-radius:13px}
+ .mast-pk .mobile-navigation:not([open]) nav{display:none}
+ .mast-pk .mobile-navigation nav a{padding:8px 11px}
+ .salon-opening .opening-copy{padding-bottom:54px}
+ .campaign.salon-opening::after{background:linear-gradient(0deg,#100b08f7,transparent 70%),linear-gradient(180deg,#100b08bb,transparent 22%)}
+ .explorer-layout{grid-template-columns:1fr;gap:18px}
+ .explorer-intro p{margin-bottom:13px}
+ .explorer-item{grid-template-columns:57px minmax(0,1fr) auto;gap:7px}
+ .explorer-item img{width:57px;height:62px;border-radius:10px}
+ .explorer-item .button{padding:7px 9px;font-size:.74rem;max-width:107px;line-height:1.15}
+ .explorer-item h3{font-size:1.6rem}
+ .explorer-item p{font-size:.77rem;line-height:1.22}
+ .booking-dialog{margin:auto auto 6px;border-radius:24px}
+}

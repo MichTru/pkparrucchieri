@@ -6,7 +6,7 @@ work = Path(__file__).parent
 dist = work/'dist'
 css = (dist/'stile.css').read_text()
 css = re.sub(r'url\((media/[^)]+\.woff)\)', lambda match: 'url(data:font/woff;base64,'+base64.b64encode((dist/match[1]).read_bytes()).decode()+')', css)
-js = (dist/'richiesta.js').read_text()
+js = (dist/'richiesta.js').read_text().removesuffix('activateBooking();\n')
 motion = (dist/'motion.js').read_text().removesuffix('activateMotion();\n')
 def embed_page(path, inline_js=True):
     html = path.read_text().replace('<link rel="stylesheet" href="stile.css">', '<style>'+css+'</style>')
@@ -45,7 +45,10 @@ function renderPage(){
   const url = new URL(location.hash.slice(1) || 'index.html', 'https://preview.invalid/');
   const page = Object.hasOwn(pages,url.pathname.slice(1)) ? url.pathname.slice(1) : 'index.html';
   container.innerHTML = pages[page];
-  if (page === 'appuntamento.html') activateBooking(url.search);
+  const screen = document.createElement('div');
+  screen.append(...container.childNodes);
+  container.append(screen);
+  activateBooking(screen, url.search, false);
   if (url.hash) {
     const target = container.querySelector(url.hash);
     if (target) { target.tabIndex = -1; target.focus(); target.scrollIntoView(); }
@@ -55,7 +58,7 @@ function renderPage(){
 }
 container.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const href = link.getAttribute('href');
   if (href.startsWith('#')) {
     const target = container.querySelector(href);
@@ -71,9 +74,7 @@ container.addEventListener('click', event => {
   if (location.hash.slice(1) === href) renderPage();
   else location.hash = href;
 });
-function activateBooking(query){
-'''+js.replace('location.search','query')+'''
-}
+'''+js+'''
 '''+motion+'''
 window.addEventListener('hashchange', renderPage);
 renderPage();

@@ -38,6 +38,9 @@ woman = ('donna','Acconciatura raccolta con onde e schiariture')
 salon = ('salone','Specchi e postazioni nel salone PK al Globo')
 def tile(asset, title, copy, href, label):
     return f'<article class="tile">{photo(*asset)}<div class="tile-body"><h3>{title}</h3><p>{copy}</p>{cta(href,label,"clean")}</div></article>'
+def service_choice(category, name, copy, asset, slug):
+    return f'<article class="explorer-item" data-category="{category}">{photo(*asset)}<div><h3>{name}</h3><p>{copy}</p></div>{cta("appuntamento.html?servizio="+slug,"Scegli "+name.lower(),"clean")}</article>'
+
 def homepage(night=False):
     if not night:
         featured = ('look-a','Acconciatura su capelli castani con riflessi')
@@ -49,15 +52,22 @@ def homepage(night=False):
           <p class="opening-description">Taglio uomo e donna, colore e acconciature.</p>
           <div class="campaign-actions">{cta()}<a href="#percorsi">Esplora i servizi</a></div>
         </div>
-        <figure class="opening-photo"><picture><source media="(max-width:780px)" srcset="media/hero-cinema-mobile.webp"><img src="media/hero-cinema.webp" srcset="media/hero-cinema-mid.webp 1440w, media/hero-cinema.webp 2560w" sizes="100vw" width="2560" height="1440" fetchpriority="high" alt="Atmosfera del concept PK con poltrone e specchi illuminati da luce calda"></picture><figcaption>Immagine di campagna illustrativa</figcaption></figure>
+        <figure class="opening-photo"><picture><source media="(max-width:780px)" srcset="media/hero-piega-mobile.webp"><img src="media/hero-piega.webp" srcset="media/hero-piega-mid.webp 1440w, media/hero-piega.webp 2280w" sizes="100vw" width="2280" height="1282" fetchpriority="high" alt="Ritratto di campagna con piega a onde e monogramma PK"></picture><figcaption>Immagine di campagna illustrativa</figcaption></figure>
         </section>
-        <section class="reference-services" id="percorsi" aria-labelledby="servizi-title">
-          <div class="reference-inner">
-            <div class="reference-heading" data-reveal><h2 id="servizi-title">I servizi</h2><a href="donna.html">Tutti i servizi donna</a></div>
-            <div class="reference-cards">
-              <a class="reference-card" href="uomo.html" data-reveal>{photo(*man)}<div><h3>Taglio uomo</h3><span>Taglio e sfumatura</span></div><b aria-hidden="true">↗</b></a>
-              <a class="reference-card" href="donna.html#servizio-colore" data-reveal>{photo(*featured)}<div><h3>Colore</h3><span>Colore e balayage</span></div><b aria-hidden="true">↗</b></a>
-              <a class="reference-card" href="donna.html#servizio-acconciatura" data-reveal>{photo(*woman)}<div><h3>Styling</h3><span>Taglio donna e acconciature</span></div><b aria-hidden="true">↗</b></a>
+        <section class="reference-services service-explorer" id="percorsi" aria-labelledby="servizi-title">
+          <div class="reference-inner explorer-layout">
+            <div class="explorer-intro" data-reveal><h2 id="servizi-title">Scegli il servizio.</h2><p>Esplora tagli, colore e acconciature.</p>
+              <div class="service-filters" aria-label="Filtra servizi" hidden>
+                <button type="button" aria-pressed="true" data-filter="all">Tutti</button>
+                <button type="button" aria-pressed="false" data-filter="uomo">Uomo</button>
+                <button type="button" aria-pressed="false" data-filter="donna">Donna</button>
+              </div>
+            </div>
+            <div class="explorer-list">
+              {service_choice('uomo','Taglio uomo','Taglio e sfumatura',man,'taglio-uomo')}
+              {service_choice('donna','Taglio donna','Taglio e forma',woman,'taglio-donna')}
+              {service_choice('donna','Colore e balayage','Richiedi una consulenza',featured,'balayage')}
+              {service_choice('donna','Acconciature','Styling e raccolti',('look-b','Raccolto mosso visto di profilo'),'acconciatura')}
             </div>
           </div>
         </section>
@@ -93,12 +103,20 @@ def path_page(key, asset, lead):
     return f'<section class="service-feature"><div><p class="eyebrow">PK Parrucchieri · {key.title()}</p><h1>{pages[key+".html"][2]}</h1><p class="lede">{lead}</p><a class="button clean" href="#servizi">Esplora i servizi</a></div><figure>{photo(*asset, early=True)}</figure></section><section id="servizi" class="section service-list"><h2>I servizi</h2>{rows}</section>'
 
 options = ''.join(f'<optgroup label="{key.title()}">'+''.join(f'<option value="{slug}">{name}</option>' for slug,name,_ in items)+'</optgroup>' for key, items in services.items())
-appointment = intro('PK Parrucchieri','Richiedi appuntamento','Scegli servizio, giorno e fascia preferita. Il salone ti ricontatta per confermare.')+f'''
-<section class="section"><form class="form" id="richiesta"><label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option>{options}</select></label>
-<label>Giorno preferito<input type="date" id="giorno" required></label>
-<label>Fascia oraria preferita<select id="fascia" required><option value="">Scegli la fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
-<div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div><p class="note" id="modalita">Simulazione. Il modulo non raccoglie recapiti.</p><button class="button" type="submit">Verifica il riepilogo</button><div id="riepilogo" role="status" tabindex="-1" hidden></div></form>
-<p class="note">Preferisci parlare con noi? <a href="tel:+39054527528">Chiama il salone</a>.</p></section><script src="richiesta.js" defer></script>'''
+booking_form = f"""
+<form class="form booking-form" id="richiesta">
+<label>Servizio<select id="servizio" required><option value="">Scegli il servizio</option>{options}</select></label>
+<div class="booking-when">
+  <label>Giorno preferito<input type="date" id="giorno" required></label>
+  <label>Fascia oraria<select id="fascia" required><option value="">Scegli una fascia</option><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></label>
+</div>
+<div id="dati-contatto" hidden><label>Telefono<input type="tel" id="telefono" autocomplete="tel" maxlength="32"></label><label class="trappola" aria-hidden="true">Sito web<input id="sito" tabindex="-1" autocomplete="off"></label><p class="note"><a href="politica-dati.html">Come usiamo il recapito</a></p></div>
+<p class="note" id="modalita">Modalità demo. Puoi provare il modulo senza inviare dati.</p>
+<button class="button" type="submit">Verifica il riepilogo</button><div id="riepilogo" role="status" tabindex="-1" hidden></div></form>"""
+booking_help = '<p class="note booking-help">Preferisci parlare con noi? <a href="tel:+39054527528">Chiama il salone</a>.</p>'
+booking_dialog = f'<dialog class="booking-dialog" aria-labelledby="booking-title"><div class="booking-heading"><h2 id="booking-title">Richiedi appuntamento</h2><button class="booking-close" type="button" aria-label="Chiudi appuntamento">×</button></div>{booking_form}{booking_help}</dialog>'
+appointment = intro('PK Parrucchieri','Richiedi appuntamento','Scegli il servizio e indica quando preferisci venire.')+f'<section class="section">{booking_form}{booking_help}</section>'
+
 contents = {
  'index.html':homepage(),
  'uomo.html':path_page('uomo',man,'Due parrucchieri seguono il percorso uomo del salone.'),
@@ -117,10 +135,11 @@ def layout(filename, body, night=False, concept=False):
     <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo.jpg"><link rel="stylesheet" href="stile.css"></head>
     <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
     <header class="mast mast-pk wrap"><a class="brand" href="index.html"><img src="media/logo.jpg" alt="" width="52" height="52"><span>PK Parrucchieri</span></a>
-    <nav aria-label="Menu principale">{links}</nav>{cta(label="Appuntamento")}</header>
+    <nav aria-label="Menu principale">{links}</nav><details class="mobile-navigation"><summary>Menu</summary><nav aria-label="Menu mobile">{links}<a href="contatti.html">Contatti</a></nav></details>{cta(label="Appuntamento")}</header>
     <main class="wrap" id="contenuto">{body}</main>
     <footer class="footer wrap"><nav class="footer-links" aria-label="Collegamenti del salone">{links}<a href="contatti.html">Contatti</a></nav><span>PK Parrucchieri · Via Foro Boario 30, Lugo (RA)</span><span>Anteprima dimostrativa · <a href="tel:+39054527528">{phone}</a></span></footer>
-    <script src="motion.js" defer></script></body></html>'''
+    {booking_dialog if filename != 'appuntamento.html' else ''}
+    <script src="richiesta.js" defer></script><script src="motion.js" defer></script></body></html>'''
 for filename, body in contents.items():
     (root/filename).write_text(layout(filename, body))
 (root/'direzione-b.html').write_text(layout('direzione-b.html',homepage(True),True,True))
