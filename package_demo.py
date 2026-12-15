@@ -10,7 +10,7 @@ agenda = (dist/'agenda-demo.js').read_text().removesuffix('activateAgenda();\n')
 js = (dist/'richiesta.js').read_text().removesuffix('activateBooking();\n')
 motion = (dist/'motion.js').read_text().removesuffix('activateMotion();\n')
 def embed_page(path, inline_js=True):
-    html = path.read_text().replace('<link rel="stylesheet" href="stile.css">', '<style>'+css+'</style>')
+    html = re.sub(r'<link rel="stylesheet" href="stile\.css(?:\?[^"]*)?">', lambda _: '<style>'+css+'</style>', path.read_text())
     if inline_js:
         html = html.replace('<script src="richiesta.js" defer></script>', '<script>'+js.replace('location.search','(window.name || "")')+'</script>')
     html = re.sub(r' srcset="[^"]+w"', '', html)
