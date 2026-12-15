@@ -6,6 +6,7 @@ work = Path(__file__).parent
 dist = work/'dist'
 css = (dist/'stile.css').read_text()
 css = re.sub(r'url\((media/[^)]+\.woff)\)', lambda match: 'url(data:font/woff;base64,'+base64.b64encode((dist/match[1]).read_bytes()).decode()+')', css)
+css = re.sub(r'url\((media/pk-trama\.webp)\)', lambda match: 'url(data:image/webp;base64,'+base64.b64encode((dist/match[1]).read_bytes()).decode()+')', css)
 agenda = (dist/'agenda-demo.js').read_text().removesuffix('activateAgenda();\n')
 js = (dist/'richiesta.js').read_text().removesuffix('activateBooking();\n')
 motion = (dist/'motion.js').read_text().removesuffix('activateMotion();\n')

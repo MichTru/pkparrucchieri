@@ -729,12 +729,17 @@ body:has(.salon-opening) .mast-pk,.campaign.salon-opening,.reference-services,.r
  .salon-opening .opening-cutout img{object-fit:contain}
 }
 
-/* Monogramma PK dietro il ritratto. */
-.salon-opening .opening-cutout .hero-watermark{
- position:absolute;z-index:0;inset:auto;left:8%;top:12%;width:43%;height:auto;
- aspect-ratio:1;object-fit:contain;opacity:.27;filter:none;animation:none;pointer-events:none;
+/* Motivo del marchio dietro il contenuto. */
+main.wrap{position:relative;isolation:isolate}
+main.wrap::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url(media/pk-trama.webp) repeat;
+ background-size:176px 144px;opacity:.13;
+ -webkit-mask-image:linear-gradient(#0006,#000 20%,#0007 46%,#000 73%,#0005 100%);
+ mask-image:linear-gradient(#0006,#000 20%,#0007 46%,#000 73%,#0005 100%);
 }
+.campaign.salon-opening,.reference-services,.reference-gallery,.reviews-wrap,.reference-visit{background:transparent}
 .salon-opening .opening-cutout .hero-cutout-image{z-index:1}
-@media(max-width:780px),(hover:none) and (pointer:coarse) and (max-width:1024px){
- .salon-opening .opening-cutout .hero-watermark{left:1%;top:8%;width:63%;opacity:.31}
+@media(max-width:780px){
+ main.wrap::before{background-size:148px 121px;opacity:.12}
 }

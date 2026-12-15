@@ -63,7 +63,7 @@ def homepage(night=False):
           <p class="opening-description">Taglio, colore e styling a Lugo.</p>
           <div class="campaign-actions">{cta(label="Prenota")}<a href="#percorsi" data-start-filter="uomo">Uomo</a><a href="#percorsi" data-start-filter="donna">Donna</a></div>
         </div>
-        <figure class="opening-photo opening-cutout"><img class="hero-watermark" src="media/logo-pk-oro.webp" alt="" aria-hidden="true" width="340" height="340"><img class="hero-cutout-image" src="media/hero-pk-cutout.webp" width="840" height="1050" fetchpriority="high" alt="Ritratto di campagna con piega a onde"><figcaption>Immagine di campagna illustrativa</figcaption></figure>
+        <figure class="opening-photo opening-cutout"><img class="hero-cutout-image" src="media/hero-pk-cutout.webp" width="840" height="1050" fetchpriority="high" alt="Ritratto di campagna con piega a onde"><figcaption>Immagine di campagna illustrativa</figcaption></figure>
         </section>
         <section class="reference-services service-explorer" id="percorsi" aria-labelledby="servizi-title">
           <div class="reference-inner explorer-layout">
@@ -181,7 +181,7 @@ def layout(filename, body, night=False, concept=False):
     links = ''.join(f'<a href="{url}"'+(' aria-current="page"' if filename==url else '')+f'>{label}</a>' for url,label in nav_items)
     concept_bar = '<div class="concept-tag wrap">Direzione B · Intima e fotografica · <a href="index.html">Direzione A</a></div>' if concept else ''
     return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo-pk-oro.webp"><link rel="stylesheet" href="stile.css?v=monogramma"></head>
+    <meta name="robots" content="noindex,nofollow"><meta name="description" content="{escape(description)}"><title>{title}</title><link rel="icon" href="media/logo-pk-oro.webp"><link rel="stylesheet" href="stile.css?v=trama-pk"></head>
     <body class="{'night' if night else ''}"><a class="skip" href="#contenuto">Vai al contenuto</a>{concept_bar}
     <header class="mast mast-pk wrap"><a class="brand" href="index.html" aria-label="PK Parrucchieri, home"><img class="brand-mark brand-mark-exact" src="media/logo-pk-esatto.webp" alt="" width="45" height="45"><span class="brand-label">PK Parrucchieri</span></a>
     <nav aria-label="Menu principale">{links}</nav><details class="mobile-navigation"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu mobile">{links}<a href="contatti.html">Contatti</a></nav></details>{cta(label="Appuntamento")}</header>
